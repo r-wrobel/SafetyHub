@@ -1,0 +1,1007 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prüfplan</title>
+<style>
+:root{--red-color:#dd040c;--light-green-color:#5baa57;--green-color:#297825;--blue-color:#112e72;--orange-color:#f18032;--dark-grey-color:#3a3a3a;--mid-grey-color:#666;--light-grey-color:#ededed;--lighter-grey-color:#f1f1f1;--hr-grey-color:#c7c7c6;--meta-navigation-font-color:#cacaca;--white-color:#fff;--black-color:#000;
+--bg:var(--lighter-grey-color);--card:#fff;--tx:var(--dark-grey-color);--mut:var(--mid-grey-color);--bd:var(--hr-grey-color);--ac:#fc4b52;--acx:#fff;--gr:var(--light-green-color);--or:#ffdca8;--g:#d4ecd1;--y:#fff1b8;--r:#ffd3d5;--nav:#fff;--tP:#1c7ed6;--tU:#862e9c;--tV:#8a5a2b;--tQ:#0c8599}
+html{color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;height:100vh;display:flex;font:14px/1.4 "Segoe UI",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--tx)}
+nav{width:226px;flex:none;background:var(--ac);color:#fff;padding:16px 0;overflow:auto}
+nav h1{font-size:15px;color:#fff;margin:2px 18px 16px;line-height:1.25}
+nav a{display:block;padding:7px 18px;cursor:pointer}
+nav a:hover{background:#ffffff26}nav a.on{background:var(--gr);color:#fff;font-weight:600}
+nav small{display:block;margin:16px 18px 4px;padding-left:18px;font-size:12px;color:#ffffffcc;font-weight:600}
+nav a[class*="nav-"],nav small[class*="nav-"]{padding-left:14px;border-left:4px solid transparent}nav small[class*="nav-"]{margin-left:0;padding-left:32px}
+nav a.nav-P,nav small.nav-P{border-left-color:var(--tP)}nav a.nav-U,nav small.nav-U{border-left-color:var(--tU)}nav a.nav-V,nav small.nav-V{border-left-color:var(--tV)}nav a.nav-Q,nav small.nav-Q{border-left-color:var(--tQ)}
+main{flex:1;min-width:0;display:flex;flex-direction:column}
+header{display:flex;gap:8px;align-items:center;padding:10px 18px;background:var(--card);border-bottom:1px solid var(--bd)}
+header .t{font-weight:600;flex:1}
+#un{padding:2px 8px;line-height:1.2}#un[hidden]{display:none}#dirty.lk{cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+#chg{position:fixed;inset:40px 80px;z-index:70;background:var(--card);border:1px solid var(--bd);padding:14px;overflow:auto;box-shadow:0 8px 30px #0005}#chg .chgh{display:flex;justify-content:space-between;align-items:center;gap:12px}#chg table{table-layout:fixed}#chg th:nth-child(6),#chg td:nth-child(6){width:40px;padding:3px 4px}#chg td{vertical-align:top;overflow-wrap:anywhere}
+#v{flex:1;overflow:auto;padding:18px}
+h2{margin:0 0 12px;font-size:20px}h3{margin:0 0 10px}h4{margin:14px 0 6px}
+.mut{color:var(--mut)}
+.btn{border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:0;padding:6px 12px;cursor:pointer;font:inherit}
+.btn:hover{border-color:var(--ac)}.pri{background:var(--gr);color:#fff;border-color:var(--gr);font-weight:600}
+.tools{display:flex;gap:8px;align-items:center;margin-bottom:10px}
+input,select,textarea{font:inherit;color:inherit}
+.q,.form input,.form select,.form textarea,.cfg input,.cfg textarea,.menu input,.menu select{border:1px solid var(--bd);border-radius:0;padding:6px 8px;background:var(--card);width:100%}
+.q{max-width:260px}
+.gw{position:relative}
+.gs{overflow:auto;max-height:calc(100vh - 170px);background:var(--card);border:1px solid var(--bd);border-radius:0}
+table{border-collapse:separate;border-spacing:0;width:100%}
+th{position:sticky;top:0;z-index:3;background:var(--card);text-align:left;padding:8px;border-bottom:2px solid var(--bd);cursor:pointer;white-space:nowrap;font-weight:600}
+td{border-bottom:1px solid var(--bd);padding:0;background:var(--card)}
+td input:not([type=checkbox]),td select{width:100%;min-width:110px;border:0;background:transparent;padding:7px 8px;outline-offset:-2px}
+.gw .gs tr>:nth-child(1){position:sticky;left:0;z-index:2;width:1%;padding:0 6px;white-space:nowrap}
+.gw .gs th:nth-child(1){z-index:4}
+.gw .gs tr>:nth-child(2){position:sticky;left:var(--c1,70px);z-index:2;min-width:200px;max-width:200px;border-right:2px solid var(--bd)}
+.gw .gs th:nth-child(2){z-index:4}
+.gw .gs table.vorsorge th:nth-child(2),.gw .gs table.vorsorge td:nth-child(2){min-width:280px;max-width:280px}
+.gw .gs table.vorsorge th:nth-child(3),.gw .gs table.vorsorge td:nth-child(3),.gw .gs table.vorsorge th:nth-child(4),.gw .gs table.vorsorge td:nth-child(4){width:10ch;min-width:0}
+.gw .gs table.vorsorge td:nth-child(3) input,.gw .gs table.vorsorge td:nth-child(4) input{min-width:0;width:10ch}
+.gw .gs table.vorsorge th:nth-child(5),.gw .gs table.vorsorge td:nth-child(5){width:90px;min-width:90px}
+.gw .gs table.vorsorge td:nth-child(5) select{min-width:0;width:100%}
+.dirty{background:var(--or)!important}
+.ic{border:0;background:none;cursor:pointer;color:var(--mut);padding:2px 3px}.ic:hover{color:var(--ac)}
+.id{cursor:pointer;color:var(--ac)}
+tr.sel td{box-shadow:inset 0 0 0 9999px #fc4b5214}
+.panel{position:absolute;top:0;right:0;bottom:0;left:270px;background:var(--card);border:1px solid var(--bd);border-radius:0;box-shadow:-8px 0 24px #0003;padding:16px;overflow:auto;z-index:5}
+.panel[hidden]{display:none}
+.form{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px 14px}
+.form label{display:block;font-size:12px;color:var(--mut);margin-bottom:2px}
+.form .w{grid-column:1/-1}.form input[type=checkbox]{width:auto}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:0;padding:16px;margin-bottom:16px}
+.s-r{background:var(--r)}.s-y{background:var(--y)}.s-g{background:var(--g)}
+.chip{display:inline-block;padding:2px 9px;border-radius:0;margin:2px 4px 2px 0;font-size:13px}
+.mx td{text-align:center;min-width:34px;cursor:pointer;padding:4px 2px;user-select:none}
+.mx td small{display:block;font-size:10px;color:var(--mut)}.mx td:first-child{text-align:left;position:sticky;left:0;cursor:default;font-weight:600;z-index:2;white-space:nowrap}
+.mx td.dirty{outline:2px solid #e08a00;outline-offset:-2px}
+.mx th{text-align:center;vertical-align:bottom;padding:6px 2px}.mx th.rowh{text-align:left;vertical-align:bottom;padding:6px 8px}
+.vt{writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;max-height:240px;overflow:hidden;text-align:start;line-height:1.25;margin:0 auto}
+.mx td,.mx th{box-shadow:var(--rt,0 0 #0000),var(--rb,0 0 #0000),var(--rl,0 0 #0000),var(--rr,0 0 #0000),var(--ct,0 0 #0000),var(--cb,0 0 #0000),var(--cl,0 0 #0000),var(--cr,0 0 #0000)}
+.f_rt{--rt:inset 0 2px 0 var(--ac)}.f_rb{--rb:inset 0 -2px 0 var(--ac)}.f_rl{--rl:inset 2px 0 0 var(--ac)}.f_rr{--rr:inset -2px 0 0 var(--ac)}
+.f_ct{--ct:inset 0 2px 0 var(--ac)}.f_cb{--cb:inset 0 -2px 0 var(--ac)}.f_cl{--cl:inset 2px 0 0 var(--ac)}.f_cr{--cr:inset -2px 0 0 var(--ac)}
+.mx .hl{background:#ffd3d6}.mx th:first-child{left:0;z-index:5}
+.menu{position:fixed;z-index:20;background:var(--card);border:1px solid var(--bd);border-radius:0;box-shadow:0 8px 28px #0004;padding:12px;width:230px;display:grid;gap:8px}
+.blk{width:fit-content;min-width:340px;max-width:100%;margin-bottom:14px;border:1px solid var(--bd);border-radius:0;overflow:hidden;background:var(--card)}
+.bh{display:flex;justify-content:space-between;gap:10px;padding:9px 12px;background:var(--bg);font-weight:600}
+.nx{border-collapse:separate;border-spacing:0;width:fit-content;max-width:100%;background:var(--card);border:1px solid var(--bd);border-radius:0;overflow:hidden}
+.nx .bh th{position:static;cursor:default;background:var(--bg);text-align:left;padding:8px 12px;border-bottom:1px solid var(--bd)}
+.nx .bh div{display:flex;justify-content:space-between;gap:28px}.nx td{padding:5px 12px;white-space:nowrap}
+.nx .sp td{height:12px;padding:0;background:var(--bg);border:0}.nx tbody{break-inside:avoid}
+.blk table{width:auto}.blk td{padding:5px 12px;white-space:nowrap}.bh{gap:28px}
+.cfg{display:grid;gap:12px;max-width:640px}.cfg label{font-size:12px;color:var(--mut)}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#2a2325;color:#fff;padding:9px 16px;border-radius:0;display:none;z-index:30}
+.hero{max-width:520px;margin:12vh auto;text-align:center}.hero .btn{margin:6px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.tile{background:var(--card);border:1px solid var(--bd);border-radius:0;padding:14px;color:var(--mut)}.tile b{display:block;font-size:28px;color:var(--ac)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px}.kpi{margin:0;border-top:3px solid var(--ac)}
+.bar{display:flex;height:10px;border-radius:0;overflow:hidden;background:var(--bd);margin:8px 0}.bar i{display:block}.b-r{background:#fc4b52}.b-y{background:#f2c230}.b-g{background:#5baa57}
+.lk{cursor:pointer}.lk:hover{color:var(--ac)}.row{padding:3px 0}
+h2{color:var(--blue-color)}main a{color:var(--blue-color)}
+.btn{border-radius:0}.btn:hover{border-color:var(--green-color)}.pri:hover{background:var(--green-color);border-color:var(--green-color)}.ic:hover{color:var(--red-color)}
+.panel{position:fixed;right:0;bottom:0;z-index:20;background:var(--bg);box-shadow:-10px 0 24px #0002}
+.ph{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px;padding-bottom:10px;border-bottom:3px solid var(--ac)}
+.ph h3{margin:0 0 6px;font-size:21px;color:var(--blue-color)}
+.badge{display:inline-block;background:var(--light-grey-color);color:var(--mid-grey-color);font-size:12px;padding:1px 8px;margin-right:6px}.badge.nw{background:var(--orange-color);color:#fff}
+.sec{background:var(--card);border:1px solid var(--bd);border-left:4px solid var(--gr);padding:12px 14px;margin-bottom:12px}
+.sec h5{margin:0 0 10px;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--blue-color)}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px 16px}.fld.w{grid-column:1/-1}
+.fld>label{display:block;font-size:12px;color:var(--mid-grey-color);margin-bottom:3px;font-weight:600}
+.fm input:not([type=checkbox]),.fm select,.fm textarea{border:1px solid var(--bd);padding:7px 9px;background:var(--card);width:100%}
+.fm input:focus,.fm select:focus,.fm textarea:focus{outline:2px solid var(--light-green-color);outline-offset:-1px}
+.hint{font-size:12px;color:var(--mid-grey-color);margin-top:3px}.hint:empty{display:none}.ic[hidden]{display:inline-block!important;visibility:hidden}
+.sug{margin-top:5px;display:flex;flex-wrap:wrap;gap:4px;align-items:center;font-size:12px;color:var(--mid-grey-color)}
+.sug button{border:1px solid var(--bd);background:var(--lighter-grey-color);padding:1px 8px;cursor:pointer;font:inherit;color:var(--blue-color)}
+.sug button:hover{background:var(--light-green-color);color:#fff;border-color:var(--light-green-color)}.sug[hidden]{display:none}
+.sw{display:flex;align-items:center;gap:8px;cursor:pointer;padding:4px 0;font-weight:600}
+.chip.n{background:var(--light-grey-color)}
+.att{margin-top:12px}.attw{position:relative;display:grid;grid-template-columns:46px minmax(220px,1fr) minmax(220px,1fr);border:1px solid var(--bd);background:#fff;font:14px/24px ui-monospace,Consolas,monospace;margin:6px 0}
+.attw>div,.attw>textarea{position:relative;z-index:1}.attw>.bg{position:absolute;inset:0;z-index:0}.bg div{height:24px}.bg .bad{background:var(--r)}
+.attw .ln{background:var(--light-grey-color);color:var(--mid-grey-color);text-align:right;padding:0 6px}
+.ln div,.rec div{height:24px;line-height:24px;white-space:nowrap}
+.attw textarea{border:0;border-left:1px solid var(--bd);background:transparent;font:inherit;line-height:24px;padding:0 6px;white-space:pre;overflow:hidden;resize:none;width:100%;box-sizing:border-box;outline:none}
+.attw .rec{padding:0 8px;border-left:1px solid var(--bd);color:var(--green-color)}.rec span.w{color:var(--orange-color)}.arow{margin:3px 0}
+.attadd{display:flex;align-items:flex-end;gap:6px;margin-top:8px}.attadd>.fld{flex:1 1 auto;min-width:0;margin:0}.attadd>.btn{flex:none;height:36px;max-height:36px;line-height:1;padding:6px 12px}
+.tx-r{color:var(--red-color)}.tx-y{color:var(--orange-color)}.tx-g{color:var(--green-color)}
+.addr{display:flex;gap:6px;margin-top:8px}.addr input,.addr select{flex:1 1 auto;width:100%;min-width:0}.addr .btn,.addr .ic{flex:none;width:auto}.ro{display:block;padding:6px 8px;min-width:220px;max-width:420px;white-space:normal;cursor:default}
+.addr select{flex:1;min-width:0;border:1px solid var(--bd);padding:6px;background:#fff}
+.chip .ic,.ed .ic{border:0;background:none;cursor:pointer;padding:0 2px;color:var(--mut);font:inherit}.ed{width:100%;margin:6px 0}.ed th{position:static;cursor:default;font-size:12px;padding:4px;background:transparent}.ed td{background:transparent;border-bottom:1px solid var(--bd)}.ed td input:not([type=checkbox]),.ed td select{border:1px solid var(--bd);background:#fff;min-width:90px}
+.warn{background:#fff1b8;border:1px solid #f2c230;padding:8px 12px;margin:0 0 10px}.warn .btn{margin-left:8px}
+.grp.g2 td{background:#f7f7f7;font-weight:500}.addr .ic{border:0;background:none;cursor:pointer;color:var(--mut)}
+.grp td{background:var(--light-grey-color);font-weight:600;cursor:pointer;white-space:normal}.hid{display:none}.nx tr.gr{cursor:pointer;font-weight:600}.nx td.ind{padding-left:30px}.nx td.ind2{padding-left:50px}
+.mx td.miss{background:var(--r);color:var(--red-color);font-weight:700}.grx td{background:var(--light-grey-color);font-weight:600}.mx .grx td.s-r{background:var(--r)}.mx .grx td.s-y{background:var(--y)}.mx .grx td.s-g{background:var(--g)}.mx .grx td.miss{background:var(--r)}
+#m{display:flex;flex-wrap:wrap;gap:8px}#m .btn{display:inline-block;text-decoration:none;line-height:1.4}
+.dsec{border-left:4px solid var(--gr)}.dsec .tiles{margin-bottom:10px}.dh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--bd);margin:-4px 0 12px;padding-bottom:6px}.dh h3{margin:0;color:var(--blue-color);font-size:18px}.dl{font-size:13px;color:var(--mut)}
+.dtop{columns:2 320px;column-gap:24px}.dtop .row{break-inside:avoid}.tile b.tx-r{color:var(--red-color)}.tile b.tx-y{color:var(--orange-color)}.tile b.tx-g{color:var(--green-color)}
+#printview{position:fixed;inset:0;z-index:60;background:#fff;color:#000;overflow:auto;padding:18px 28px}.pvbar{display:flex;gap:8px;margin-bottom:14px}
+#printview .pvp{max-width:190mm;margin:0 auto;font-size:12px;line-height:1.35}#printview h2{color:#000;border-bottom:2px solid #000;padding-bottom:4px;margin-bottom:4px}#printview h4{margin:14px 0 4px;text-transform:uppercase;font-size:11px;letter-spacing:.06em;color:#000}
+.pt{width:100%;border-collapse:collapse}.pt th,.pt td{border:1px solid #000;padding:3px 6px;text-align:left;vertical-align:top;background:#fff;position:static;cursor:default;font-weight:400;white-space:normal}.pt th{width:32%;font-weight:600}.pt.pl th{width:auto}.pt.sg td{height:42px;width:33%}
+@media print{nav,header,.tools,.noprint,.panel{display:none!important}body{display:block;height:auto}#v{overflow:visible;padding:0}.blk{break-inside:avoid}@page{size:A4;margin:14mm}
+*{background:transparent!important;color:#000!important;box-shadow:none!important;text-shadow:none!important}
+#toast,body.pv>nav,body.pv>main,body.pv>#toast{display:none!important}#printview{position:static;overflow:visible;padding:0}#printview .pvp{max-width:none;margin:0}.pt{break-inside:auto}.pt.nb{break-inside:avoid}thead{display:table-header-group}#printview tr{break-inside:avoid}
+.nx{border:0!important;font-size:10.5pt}.nx .bh th{border:0;padding:5px 0 1px;font-weight:700;font-size:11pt}.nx td{border:0;padding:0 12px 0 0;line-height:1.2}.nx .sp td{height:4px}.nx .s-r{font-weight:700}.nx .hid{display:table-row}.nx tr.gr td{font-weight:700;padding-top:2px}.nx td.ind{padding-left:14px}.nx td.ind2{padding-left:28px}.nx .tg{display:none}h2{color:#000!important}}
+.cal{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:1px;background:var(--bd);border:1px solid var(--bd)}
+.cal .ch{background:var(--bg);padding:6px 8px;font-weight:600;text-align:center}
+.cal .cd{background:var(--card);height:104px;padding:4px 5px;vertical-align:top;overflow:hidden}
+.cal .cd.out{background:var(--lighter-grey-color);color:var(--mut)}
+.cal .cd.today{outline:2px solid var(--ac);outline-offset:-2px}
+.cal .dn{font-weight:600;font-size:12px;margin-bottom:2px}
+.cal .ev{display:block;width:100%;text-align:left;border:0;border-left:3px solid var(--tP);background:var(--lighter-grey-color);font:inherit;font-size:11px;line-height:1.25;padding:2px 4px;margin:2px 0;cursor:pointer;white-space:normal}
+.cal .ev.t-P{background:#e7f1fb;border-left-color:var(--tP)}.cal .ev.t-U{background:#f3e6f7;border-left-color:var(--tU)}.cal .ev.t-V{background:#f4ece3;border-left-color:var(--tV)}
+.cal .ev:hover{text-decoration:underline}.cal .ev.sel{outline:2px solid var(--ac);outline-offset:-2px}.cal .more{font-size:11px;color:var(--mut)}
+.caldet{margin-top:10px}.caldet[hidden]{display:none}details.spoiler{border:1px solid var(--bd);padding:8px 10px}details.spoiler>summary{cursor:pointer;font-weight:600;color:var(--blue-color)}details.spoiler[open]>summary{margin-bottom:8px}
+@media print{.cal{background:transparent;border:1px solid #000;border-collapse:collapse;border-spacing:0}.cal thead{display:table-header-group}.cal .ch,.cal .cd{border:1px solid #000;background:transparent!important}.cal .cd{height:78px;break-inside:avoid}.cal .ev{font-size:8pt;padding:1px 3px;margin:1px 0;background:transparent!important;border:0;border-left-width:3px;border-left-style:solid}.cal .ch{padding:3px}}
+</style></head><body>
+<nav id="nav"></nav>
+<main><header><span class="t" id="fn">Keine Datei geöffnet</span><button class="btn" id="un" title="Letzte Änderung rückgängig machen" hidden>↩</button><span id="dirty" class="mut"></span>
+<button class="btn" onclick="openF()">Öffnen</button><button class="btn" onclick="newF()">Neu</button><button class="btn pri" onclick="save()">Speichern</button></header>
+<div id="v"></div></main><div id="toast"></div><datalist id="dlp"></datalist><datalist id="dlo"></datalist><input type="file" id="fi" accept=".xlsx" hidden>
+<script>
+const DSL=`tblPerson
+  id *
+  Vorname
+  Nachname
+  Geburtsdatum
+  Telefon
+  Mail
+  Anschrift
+  Extern boolean
+  ->tblStatus
+  ->tblAbteilung
+tblStatus
+  id *
+  Bezeichnung
+tblQualifikation
+  id *
+  Titel
+tblUnterweisung
+  id *
+  Titel
+  Intervall
+  Dateilink
+tblPrüfung
+  id *
+  Titel
+  Intervall
+  ->tblPerson
+  Norm
+tblTätigkeit
+  id *
+  Bezeichnung
+tblTätigkeitzuordnung
+  id *
+  ->tblTätigkeit
+  ->tblPerson
+tblPrüfungsmatrix
+  id *
+  ->tblPrüfung
+  ->tblObjekt
+tblPrüfungsobjekttyp
+  id *
+  ->tblPrüfung
+  ->tblObjekttyp
+tblObjekttyp
+  id *
+  Bezeichnung
+  ->tblObjekttyp Parent
+tblObjekt
+  id *
+  Bezeichnung
+  Inventarnummer
+  Seriennummer
+  Standort
+  Notiz
+  ->tblObjekttyp
+tblAbteilung
+  id *
+  Bezeichnung
+  Standort
+tblPrüfbericht
+  id *
+  ->tblObjekt
+  ->tblPerson Prüfer
+  ->tblPrüfung
+  Datum
+  Ergebnis
+  NächsterTermin
+  Bericht
+  Dateilink
+tblUnterweisungsmatrix
+  id *
+  ->tblUnterweisung
+  ->tblTätigkeit
+tblUnterweisungsbericht
+  id *
+  ->tblPerson Teilnehmer
+  ->tblPerson Unterweiser
+  ->tblUnterweisung
+  Datum
+tblVorsorgeuntersuchung
+  id *
+  Bezeichnung
+  Alt
+  Neu
+  Typ
+  LinkAMR
+  LinkDGUV
+tblVorsorgematrix
+  id *
+  ->tblVorsorgeuntersuchung
+  ->tblTätigkeit
+tblVorsorgebericht
+  id *
+  ->tblPerson
+  ->tblPerson Arzt
+  ->tblVorsorgeuntersuchung
+  Datum
+  Ergebnis
+  NächsterTermin
+  Dateilink
+tblQualifikationsmatrix
+  id *
+  ->tblQualifikation
+  ->tblTätigkeit
+tblQualifikationsnachweis
+  id *
+  ->tblPerson
+  ->tblQualifikation
+  Datum
+  Dateilink`;
+const S={},D={},V={},X={},MD=new Set(),U=[],$=s=>document.querySelector(s),enc=new TextEncoder,dec=new TextDecoder;
+let fh=null,loaded=false,dirty=false,cur='tblPerson',cfg,cfgBase={},cfgSq=null,seq=0,loadedFile=null,fileStamp=null,fileHash=null,arrowHandler=null;
+const hashBuf=b=>{const u=new Uint8Array(b);let h=2166136261;for(let i=0;i<u.length;i++){h^=u[i];h=Math.imul(h,16777619)}return u.length+'-'+(h>>>0)},stampOf=f=>f?{size:f.size,lastModified:f.lastModified,name:f.name}:null;
+const cleanLink=v=>String(v??'').trim().replace(/^["'„“”«»]+\s*|\s*["'„“”«»]+$/g,'').trim();
+const linkUrl=v=>{const s=cleanLink(v);if(!s)return null;const p=s.replace(/\\/g,'/');
+if(/^[A-Za-z]:\//.test(p))return 'file:///'+p;if(/^\/[A-Za-z]:\//.test(p))return 'file://'+p;if(p.startsWith('//'))return 'file:'+p;
+if(/^[A-Za-z][A-Za-z0-9+.-]*:/i.test(s))return s;if(/^www\./i.test(s))return 'https://'+s;
+try{return new URL(p,location.href).href}catch{return 'file:///'+p}};
+const openLink=v=>{const u=linkUrl(v);if(u)window.open(u,'_blank','noopener,noreferrer')};
+const setPageStyle=(title,landscape,stand=true)=>{document.getElementById('pgst')?.remove();const ps=document.createElement('style');ps.id='pgst';ps.textContent=`@page{${landscape?'size:A4 landscape;margin:10mm;':''}@bottom-left{content:"${(String(title||'')+(stand?' · Stand '+de(today()):'')).replace(/[":]/g,'')}";font:9pt sans-serif;color:#000}@bottom-right{content:"Seite " counter(page) " von " counter(pages);font:9pt sans-serif;color:#000}}${landscape?'@media print{#printview .pvp{max-width:none;margin:0}}':''}`;document.head.append(ps)};
+const closePrint=()=>{document.getElementById('printview')?.remove();document.body.classList.remove('pv')};
+function openPrint(title,sub,html){closePrint();const d=document.createElement('div');d.id='printview';
+d.innerHTML=`<div class="pvbar noprint"><button class="btn pri">Drucken</button><button class=btn>Schließen</button></div><div class=pvp><h2>${esc(title)}</h2>${sub?`<p>${esc(sub)}</p>`:''}${html}</div>`;
+const bs=d.querySelectorAll('.pvbar button');bs[0].onclick=()=>print();bs[1].onclick=closePrint;document.body.append(d);document.body.classList.add('pv')}
+function printRow(t,row){const cols=S[t].cols.filter(c=>!c.pk),by={};cols.forEach(c=>by[c.n]=c);
+const used=new Set((LAY[t]||[]).flatMap(l=>l[1])),rest=cols.filter(c=>!used.has(c.n));
+const cell=c=>c.t==='bool'?(row[c.n]?'Ja':'Nein'):c.fk?disp(c.fk,byId(c.fk,row[c.n])):isDate(c.n)?de(row[c.n]):/^(Dateilink|Link)/.test(c.n)?cleanLink(row[c.n]):row[c.n]??'';
+const groups=[...(LAY[t]||[]).map(([h,fs])=>[h,fs.filter(n=>by[n])]),...(rest.length?[['Weitere Felder',rest.map(c=>c.n)]]:[])];
+const html=groups.filter(([,fs])=>fs.length).map(([h,fs])=>`<h4>${esc(h)}</h4><table class="pt nb">`+fs.map(n=>`<tr><th>${esc(label(t,by[n]))}</th><td>${esc(cell(by[n]))||'&nbsp;'}</td></tr>`).join('')+'</table>').join('');
+openPrint(disp(t,row),`${LBL[t]||t.slice(3)} · ID ${row.id} · Stand ${de(today())}`,html)}
+function printTable(t,rows){const cols=S[t].cols.filter(c=>!c.pk).concat(VC[t]||[]);
+const cell=(r,c)=>c.v?c.v(r).text:c.t==='bool'?(r[c.n]?'Ja':'Nein'):c.fk?disp(c.fk,byId(c.fk,r[c.n])):isDate(c.n)?de(r[c.n]):/^(Dateilink|Link)/.test(c.n)?cleanLink(r[c.n]):r[c.n]??'';
+const html=`<table class="pt pl"><thead><tr>${cols.map(c=>`<th>${esc(label(t,c))}</th>`).join('')}</tr></thead><tbody>`+(rows.length?rows.map(r=>`<tr>${cols.map(c=>`<td>${esc(cell(r,c))}</td>`).join('')}</tr>`).join(''):'<tr><td colspan="'+cols.length+'">Keine Einträge.</td></tr>')+'</tbody></table>';
+const title=LBL[t]||t.slice(3);setPageStyle(title,true);openPrint(title,`${rows.length} Eintrag(e) · Stand ${de(today())}`,html)}
+const CFG0={warnM:2,soonM:3,activeStatus:'',mailSubject:'Anstehende Prüfungen und Unterweisungen',mailBody:'Hallo {name},\n\nfolgende Termine sind überfällig oder stehen in den nächsten Monaten an:\n\n{liste}\n\nViele Grüße'};
+(()=>{let c;DSL.split('\n').forEach(l=>{const t=l.trim();if(!t)return;if(!/^\s/.test(l)){c=S[t]={name:t,cols:[]};return}
+if(t.startsWith('->')){const p=t.slice(2).split(/\s+/);c.cols.push({fk:p[0],lbl:p[1],n:p[1]})}else{const p=t.split(/\s+/);c.cols.push({n:p[0],t:p[1]==='boolean'?'bool':'',pk:p.includes('*')})}});
+const keys=Object.keys(S);for(const t of keys)for(const c of S[t].cols)if(c.fk){c.fk=keys.find(k=>k.toLowerCase()===c.fk.toLowerCase());c.n=c.n||c.fk+'_id'}})();
+const MK=['mailSubject','mailBody'],lsMail=()=>{try{return JSON.parse(localStorage.getItem('pm_mail')||'{}')}catch(e){return{}}},saveMail=()=>{try{localStorage.setItem('pm_mail',JSON.stringify({mailSubject:cfg.mailSubject,mailBody:cfg.mailBody}))}catch(e){}};
+const resetData=()=>{for(const t in S){S[t].cols=S[t].cols.filter(c=>!c.x);D[t]=[]}cfg={...CFG0,...lsMail()};cfgBase=JSON.parse(JSON.stringify(cfg));cfgSq=null;MD.clear()};resetData();
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const byId=(t,id)=>D[t].find(r=>r.id==id),nextId=t=>Math.max(0,...D[t].map(r=>+r.id||0))+1;
+const p2=n=>String(n).padStart(2,'0'),iso=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
+const isod=d=>d.getUTCFullYear()+'-'+p2(d.getUTCMonth()+1)+'-'+p2(d.getUTCDate());
+const today=()=>iso(new Date()),de=s=>s?s.split('-').reverse().join('.'):'';
+const addM=(s,m)=>{const d=new Date(s+'T00:00'),day=d.getDate();d.setDate(1);d.setMonth(d.getMonth()+Number(m));d.setDate(Math.min(day,new Date(d.getFullYear(),d.getMonth()+1,0).getDate()));return iso(d)};
+const dd=s=>Math.round((Date.parse(s)-Date.parse(today()))/864e5);
+const isDate=n=>/datum|termin/i.test(n);
+function disp(t,r){if(!r)return'';if(t==='tblPerson')return[r.Nachname,r.Vorname].filter(Boolean).join(', ')||'#'+r.id;
+if(t==='tblObjekttyp'){const b=String(r.Bezeichnung??'').trim()||'#'+r.id,p=r.Parent&&byId('tblObjekttyp',r.Parent);return p?`${String(p.Bezeichnung??'').trim()||'#'+p.id} › ${b}`:b}
+if(t==='tblVorsorgeuntersuchung'){const n=String(r.Neu??'').trim(),b=String(r.Bezeichnung??'').trim();return n&&b?`${n} (${b})`:n||b||'#'+r.id}
+const c=S[t].cols.find(c=>!c.pk&&!c.fk);return c&&r[c.n]!==''&&r[c.n]!=null?r[c.n]:'#'+r.id}
+const toast=m=>{const e=$('#toast');e.textContent=m;e.style.display='block';clearTimeout(e._t);e._t=setTimeout(()=>e.style.display='none',3200)};
+const cfgJson=()=>JSON.stringify(cfg),baseJson=()=>JSON.stringify(cfgBase);
+const hasChanges=()=>U.length>0||MD.size>0||Object.values(D).some(rs=>rs.some(r=>r._new||Object.keys(r._d||{}).length))||cfgJson()!==baseJson();
+const refreshDirty=()=>{dirty=hasChanges();const el=$('#dirty');if(el){el.textContent=dirty?'● ungespeichert':'';el.classList.toggle('lk',dirty)}const un=$('#un');if(un){un.hidden=!dirty;un.disabled=!dirty}};
+const setDirty=()=>{Object.values(D).forEach(rs=>rs.forEach(r=>{if(r._new&&r._sq==null)r._sq=++seq}));if(cfgJson()!==baseJson()&&cfgSq==null)cfgSq=++seq;refreshDirty()};
+function setVal(row,n,v){if(row._new){row[n]=v;setDirty();return}row._d??={};row._ds??={};if(!(n in row._d)){row._d[n]=row[n]??'';row._ds[n]={before:row._d[n],sq:++seq}}row[n]=v;if(String(row._d[n]??'')===String(v??'')){delete row._d[n];delete row._ds[n]}setDirty()}
+
+const MTKEY={tblPrüfungsmatrix:['tblObjekt_id','tblPrüfung_id'],tblUnterweisungsmatrix:['tblTätigkeit_id','tblUnterweisung_id'],tblVorsorgematrix:['tblTätigkeit_id','tblVorsorgeuntersuchung_id'],tblQualifikationsmatrix:['tblTätigkeit_id','tblQualifikation_id']};
+function refsTo(t,id,exclude){const out=[];
+for(const tt in S)for(const c of S[tt].cols)if(c.fk===t)for(const r of D[tt]){const v=r[c.n];if(r!==exclude&&v!==''&&v!=null&&String(v)===String(id))out.push({t:tt,c,r})}
+if(t==='tblStatus'&&actList().includes(String(id)))out.push({t:'Einstellungen',c:{n:'activeStatus'},r:null});return out}
+function orphanRefs(){const out=[];
+for(const t in S)for(const c of S[t].cols)if(c.fk)for(const r of D[t]){const v=r[c.n];if(v!==''&&v!=null&&!byId(c.fk,v))out.push({t,c,r})}
+actList().forEach(id=>{if(!byId('tblStatus',id))out.push({t:'Einstellungen',c:{n:'activeStatus'},r:{id}})});return out}
+const mkey=(t,r)=>{const mk=MTKEY[t];return mk&&r[mk[0]]!=''&&r[mk[0]]!=null&&r[mk[1]]!=''&&r[mk[1]]!=null?t+r[mk[0]]+'_'+r[mk[1]]:null};
+function deleteRow(t,row,fix){if(!D[t].includes(row))return false;const refs=refsTo(t,row.id,row);
+if(refs.length){const l=refs.slice(0,6).map(x=>`${LBL[x.t]||x.t} #${x.r?.id??''} (${label(x.t,x.c)})`).join(', ');toast(`Löschen nicht möglich: ${refs.length} Eintrag(e) verweisen darauf – ${l}${refs.length>6?' …':''}`);return false}
+const index=D[t].indexOf(row),key=mkey(t,row),keys=key?[key]:[];
+const entry={t,row,index,key,md:keys.map(k=>({k,before:MD.has(k)})),sq:++seq};D[t].splice(index,1);keys.forEach(k=>MD.delete(k));if(fix)fix();
+entry.md.forEach(x=>x.after=MD.has(x.k));U.push(entry);setDirty();return true}
+function restoreDeleted(e){if(D[e.t].some(r=>r.id===e.row.id))return false;
+D[e.t].splice(Math.min(e.index,D[e.t].length),0,e.row);e.md.forEach(x=>x.before?MD.add(x.k):MD.delete(x.k));const i=U.indexOf(e);if(i>=0)U.splice(i,1);return true}
+function changeList(){const out=[];
+for(const t in D)D[t].forEach(r=>{
+for(const n in r._d||{})out.push({kind:'field',t,r,n,before:r._d[n],after:r[n],sq:r._ds?.[n]?.sq||0});
+if(r._new)out.push({kind:'new',t,r,key:mkey(t,r),sq:r._sq||0})});
+U.forEach(e=>out.push({kind:'deleted',e,key:e.key,sq:e.sq||0}));
+for(const k in cfgBase)if(String(cfg[k])!==String(cfgBase[k]))out.push({kind:'cfg',k,before:cfgBase[k],after:cfg[k],sq:cfgSq||0});
+for(const k of MD)if(!out.some(x=>(x.kind==='new'||x.kind==='deleted')&&x.key===k))out.push({kind:'matrix',k,sq:0});
+return out.sort((a,b)=>b.sq-a.sq)}
+function revert(c){if(c.kind==='field'){c.r[c.n]=c.before;delete c.r._d[c.n];if(c.r._ds)delete c.r._ds[c.n]}
+else if(c.kind==='new'){const i=D[c.t].indexOf(c.r);if(i>=0)D[c.t].splice(i,1);if(c.key)MD.delete(c.key)}
+else if(c.kind==='deleted')restoreDeleted(c.e);
+else if(c.kind==='cfg'){cfg[c.k]=c.before;if(MK.includes(c.k))saveMail();if(cfgJson()===baseJson())cfgSq=null}
+else if(c.kind==='matrix')MD.delete(c.k);refreshDirty()}
+function undo(){const cs=changeList();if(!cs.length)return toast('Nichts zum Rückgängigmachen.');closeChanges();revert(cs[0]);go(cur);toast('Änderung rückgängig gemacht.')}
+const closeChanges=()=>$('#chg')?.remove();
+const chgVal=(t,n,v)=>{if(v===''||v==null)return'(leer)';if(typeof v==='boolean')return v?'ja':'nein';const c=S[t]?.cols.find(x=>x.n===n);if(c?.fk){const r=byId(c.fk,v);return r?disp(c.fk,r):'#'+v}if(isDate(n))return de(v)||String(v);return String(v)};
+const rowSummary=(t,r)=>{if(!r)return'(nicht vorhanden)';const parts=(S[t]?.cols||[]).filter(c=>!c.pk&&r[c.n]!==''&&r[c.n]!=null).map(c=>`${label(t,c)}: ${chgVal(t,c.n,r[c.n])}`);return'#'+(r.id??'?')+(parts.length?' · '+parts.join(' · '):'')};
+const matrixDesc=k=>{for(const t in MTKEY){if(!k.startsWith(t))continue;const[a,b]=k.slice(t.length).split('_',2),f=MTKEY[t].map(n=>n.replace(/_id$/,'')),nm=(id,i)=>disp(f[i],byId(f[i],id))||'#'+id;return`${LBL[t]||t}: ${nm(a,0)} · ${nm(b,1)}`}return k};
+const chgPair=c=>{if(c.kind==='field')return[chgVal(c.t,c.n,c.before),chgVal(c.t,c.n,c.after)];if(c.kind==='cfg')return[chgVal('cfg',c.k,c.before),chgVal('cfg',c.k,c.after)];if(c.kind==='new')return['(nicht vorhanden)',rowSummary(c.t,c.r)];if(c.kind==='deleted')return[rowSummary(c.e.t,c.e.row),'(nicht vorhanden)'];if(c.kind==='matrix')return['☒ zugeordnet','☐ nicht mehr zugeordnet'];return['','']};
+const chgMeta=c=>{if(c.kind==='field')return{t:LBL[c.t]||c.t,who:disp(c.t,c.r),feld:label(c.t,S[c.t].cols.find(x=>x.n===c.n)||{n:c.n}),art:'Feld geändert'};if(c.kind==='new')return{t:LBL[c.t]||c.t,who:disp(c.t,c.r),feld:'Datensatz',art:'Angelegt'};if(c.kind==='deleted')return{t:LBL[c.t]||c.t,who:disp(c.e.t,c.e.row),feld:'Datensatz',art:'Gelöscht'};if(c.kind==='cfg')return{t:'Einstellungen',who:'',feld:LABELS['cfg.'+c.k]||LABELS[c.k]||c.k,art:'Einstellung geändert'};return{t:'Zuordnungen',who:matrixDesc(c.k),feld:'Matrixzelle',art:'Geändert'}};
+function showChanges(){closeChanges();const cs=changeList(),d=document.createElement('div');d.id='chg';
+const rows=cs.length?cs.map((c,i)=>{const m=chgMeta(c),p=chgPair(c);return`<tr><td>${esc(m.t||'')}</td><td>${esc(m.who||'')}</td><td>${esc(m.art)}${m.feld?' · '+esc(m.feld):''}</td><td>${esc(p[0])}</td><td>${esc(p[1])}</td><td><button class="btn" data-r="${i}">↩</button></td></tr>`}).join(''):'<tr><td colspan=6>Keine Änderungen.</td></tr>';
+d.innerHTML=`<div class=chgh><h3>Ungespeicherte Änderungen</h3><button class="btn cl">Schließen</button></div><table class=pt pl><colgroup><col style=width:100px><col style=width:150px><col style=width:170px><col><col><col style=width:40px></colgroup><tr><th>Bereich</th><th>Eintrag</th><th>Änderung</th><th>Vorher</th><th>Nachher</th><th></th></tr>${rows}</table>`;
+document.body.append(d);d.querySelector('.cl').onclick=closeChanges;d.querySelectorAll('button[data-r]').forEach(b=>b.onclick=()=>{const c=cs[+b.dataset.r];if(c){revert(c);go(cur);showChanges();toast('Änderung rückgängig gemacht.')}})}
+
+/* ---------- Fälligkeiten ---------- */
+const lastRep=(t,f)=>D[t].filter(f).sort((a,b)=>(a.Datum||'')<(b.Datum||'')?1:-1)[0];
+const nd=(r,iv)=>r.NächsterTermin||(r.Datum&&iv?addM(r.Datum,iv):null);
+const cls=(due,rep)=>due?(dd(due)<0?'r':dd(due)<=cfg.warnM*30?'y':'g'):rep?'g':'r';
+const actList=()=>String(cfg.activeStatus||'').split(';').map(x=>x.trim()).filter(Boolean);
+const isActive=p=>{const s=byId('tblStatus',p.tblStatus_id);if(!s)return true;const l=actList(),b=String(s.Bezeichnung||'').trim().toLowerCase();return l.length?l.includes(String(s.id)):/^aktiv/.test(b||'aktiv')};
+function items(){const out=[];
+const mk=(cat,gid,gt,subj,pers,due,rep,via,x={})=>out.push({cat,gid,gt,subj,pers,due,days:due?dd(due):null,st:cls(due,rep),rep,via,...x});
+D.tblPrüfungsmatrix.forEach(m=>{const p=byId('tblPrüfung',m.tblPrüfung_id),o=byId('tblObjekt',m.tblObjekt_id);if(!p||!o)return;
+const r=lastRep('tblPrüfbericht',x=>x.tblObjekt_id==o.id&&x.tblPrüfung_id==p.id);
+mk('P',p.id,p.Titel,disp('tblObjekt',o),p.tblPerson_id,r?nd(r,p.Intervall):null,!!r,[o.id])});
+D.tblPerson.filter(isActive).forEach(pe=>{const name=disp('tblPerson',pe),abt=pe.tblAbteilung_id;
+const acts=D.tblTätigkeitzuordnung.filter(z=>z.tblPerson_id==pe.id).map(z=>z.tblTätigkeit_id);
+const need=(mt,k)=>{const g={};D[mt].forEach(m=>{if(acts.includes(m.tblTätigkeit_id))(g[m[k]]??=new Set()).add(m.tblTätigkeit_id)});return g};
+const gu=need('tblUnterweisungsmatrix','tblUnterweisung_id');
+for(const id in gu){const u=byId('tblUnterweisung',id);if(!u)continue;const r=lastRep('tblUnterweisungsbericht',x=>x.Teilnehmer==pe.id&&x.tblUnterweisung_id==u.id);
+mk('U',u.id,u.Titel,name,pe.id,r&&r.Datum&&u.Intervall?addM(r.Datum,u.Intervall):null,!!r&&!u.Intervall,[...gu[id]],{abt})}
+const gq=need('tblQualifikationsmatrix','tblQualifikation_id');
+for(const id in gq){const q=byId('tblQualifikation',id);if(!q)continue;const r=lastRep('tblQualifikationsnachweis',x=>x.tblPerson_id==pe.id&&x.tblQualifikation_id==q.id);
+mk('Q',q.id,q.Titel,name,pe.id,null,!!r,[...gq[id]],{abt})}
+const gv=need('tblVorsorgematrix','tblVorsorgeuntersuchung_id');
+for(const id in gv){const v=byId('tblVorsorgeuntersuchung',id);if(!v)continue;
+const r=lastRep('tblVorsorgebericht',x=>x.tblPerson_id==pe.id&&x.tblVorsorgeuntersuchung_id==v.id);
+mk('V',v.id,disp('tblVorsorgeuntersuchung',v),name,pe.id,r?r.NächsterTermin||null:null,!!r&&!r.NächsterTermin,[...gv[id]],{abt})}});
+return out}
+const dtxt=i=>i.cat==='Q'?(i.rep?'vorhanden':'fehlt'):i.due?(i.days<0?`${-i.days} Tage überfällig`:`noch ${i.days} Tage`):i.rep?'erledigt':'kein Bericht';
+const rank={r:3,y:2,g:1};
+const otn=k=>k?disp('tblObjekttyp',byId('tblObjekttyp',k)):'(ohne Objekttyp)';
+const ptk=tid=>{const t=byId('tblObjekttyp',tid);return t?(t.Parent&&byId('tblObjekttyp',t.Parent)?t.Parent:t.id):0};
+const otS=k=>k?(byId('tblObjekttyp',k)?.Bezeichnung||'#'+k):'(ohne Objekttyp)';
+const otf=(k,pk)=>k&&k===pk?otS(k)+' (direkt)':otS(k);
+const objTyp=oid=>byId('tblObjekt',oid)?.tblObjekttyp_id||0;
+const gnm=(t,l)=>k=>k?disp(t,byId(t,k)):'(ohne '+l+')';
+const FINE='Feingruppierung (Untertypen)';
+const GCF={tblObjekt:{b:'Nach Objekttyp gruppieren',k:r=>ptk(r.tblObjekttyp_id),n:otn,subs:[{b:FINE,k:r=>r.tblObjekttyp_id||0,n:otf}]},
+tblPrüfbericht:{b:'Nach Objekttyp gruppieren',k:r=>ptk(objTyp(r.tblObjekt_id)),n:otn,subs:[{b:FINE,k:r=>objTyp(r.tblObjekt_id),n:otf},{b:'Nach Objekt gruppieren',k:r=>r.tblObjekt_id||0,n:gnm('tblObjekt','Objekt')}]},
+tblQualifikationsnachweis:{b:'Nach Qualifikation gruppieren',k:r=>r.tblQualifikation_id||0,n:gnm('tblQualifikation','Qualifikation')},
+tblVorsorgebericht:{b:'Nach Vorsorgeuntersuchung gruppieren',k:r=>r.tblVorsorgeuntersuchung_id||0,n:gnm('tblVorsorgeuntersuchung','Vorsorgeuntersuchung'),subs:[{b:'Nach Personen gruppieren',k:r=>r.tblPerson_id||0,n:gnm('tblPerson','Person')}]}};
+const VC={tblPrüfung:[{n:'_types',lbl:'Objekttypen',v:r=>{const l=D.tblPrüfungsobjekttyp.filter(m=>m.tblPrüfung_id==r.id).map(m=>byId('tblObjekttyp',m.tblObjekttyp_id)).filter(Boolean).sort((a,b)=>disp('tblObjekttyp',a).localeCompare(disp('tblObjekttyp',b),'de'));
+return{text:l.slice(0,5).map(x=>String(x.Bezeichnung??'').trim()||'#'+x.id).join(', ')+(l.length>5?' (+'+(l.length-5)+')':''),title:l.map(x=>disp('tblObjekttyp',x)).join('\n'),all:l.map(x=>disp('tblObjekttyp',x)).join(' ')}}}]};
+const hasT=(p,tid)=>!!tid&&D.tblPrüfungsobjekttyp.some(m=>m.tblPrüfung_id==p.id&&m.tblObjekttyp_id==tid);
+const missingFor=o=>o&&o.tblObjekttyp_id?[...new Set(D.tblPrüfungsobjekttyp.filter(m=>m.tblObjekttyp_id==o.tblObjekttyp_id).map(m=>m.tblPrüfung_id))].map(id=>byId('tblPrüfung',id)).filter(p=>p&&!D.tblPrüfungsmatrix.some(m=>m.tblObjekt_id==o.id&&m.tblPrüfung_id==p.id)):[];
+function migrateTypes(){let n=0;D.tblPrüfung.forEach(p=>{const v=Number(p.tblObjekttyp_id);if(v&&byId('tblObjekttyp',v)&&!D.tblPrüfungsobjekttyp.some(m=>m.tblPrüfung_id==p.id&&m.tblObjekttyp_id==v)){D.tblPrüfungsobjekttyp.push({id:nextId('tblPrüfungsobjekttyp'),tblPrüfung_id:p.id,tblObjekttyp_id:v,_new:true,_d:{}});n++}});S.tblPrüfung.cols=S.tblPrüfung.cols.filter(c=>!(c.x&&c.n==='tblObjekttyp_id'));return n}
+const sec=(t,h)=>{const d=document.createElement('section');d.className='sec';d.innerHTML=`<h5>${t}</h5>${h}`;return d};
+const chip=(i,x)=>`<span class="chip s-${i.st}" title="${esc(dtxt(i))}">${x}</span>`,nch=x=>`<span class="chip n">${esc(x)}</span>`;
+const byDue=(a,b)=>(a.due||'')<(b.due||'')?-1:1;
+const selOpts=(t,ex,ph)=>`<option value="">${esc(ph||'')}</option>`+D[t].filter(r=>!ex.includes(r.id)).sort((a,b)=>String(disp(t,a)).localeCompare(String(disp(t,b)),'de')).map(r=>`<option value="${r.id}">${esc(disp(t,r))}</option>`).join('');
+const adder=(t,ex,onadd,ph)=>{const d=document.createElement('div');d.className='addr';d.innerHTML=`<select>${selOpts(t,ex,ph)}</select><button class="btn pri" type=button>Hinzufügen</button>`;const sl=d.firstChild;d.lastChild.onclick=()=>{if(sl.value==='')return toast('Bitte zuerst einen Eintrag auswählen.');onadd(Number(sl.value))};return d};
+const newRow=(t,o)=>{const r={id:nextId(t),_new:true,_d:{},...o};D[t].push(r);setDirty();return r};
+const rmChip=(label,cls,title,onrm)=>{const c=document.createElement('span');c.className='chip '+cls;c.title=title||'';c.innerHTML=esc(label)+' <button class=ic type=button title="Entfernen">✕</button>';c.querySelector('button').onclick=onrm;return c};
+X.tblPerson=row=>{const w=document.createElement('div');
+const draw=()=>{w.innerHTML='';
+if(!D.tblPerson.includes(row)){w.append(sec('Tätigkeiten und Qualifikationen','<span class=mut>Erst den Eintrag hinzufügen, danach können Tätigkeiten und Qualifikationen zugeordnet werden.</span>'));return}
+const its=items().filter(i=>i.pers==row.id&&i.cat!=='P');
+const zs=D.tblTätigkeitzuordnung.filter(z=>z.tblPerson_id==row.id),s1=sec('Tätigkeiten','');
+zs.forEach(z=>s1.append(rmChip(disp('tblTätigkeit',byId('tblTätigkeit',z.tblTätigkeit_id)),'n','',()=>{if(deleteRow('tblTätigkeitzuordnung',z))draw()})));
+if(!zs.length)s1.insertAdjacentHTML('beforeend','<span class=mut>Keine zugeordnet.</span>');
+s1.append(adder('tblTätigkeit',zs.map(z=>z.tblTätigkeit_id),id=>{newRow('tblTätigkeitzuordnung',{tblPerson_id:row.id,tblTätigkeit_id:id});draw()},'Tätigkeit hinzufügen …'));w.append(s1);
+const ns=D.tblQualifikationsnachweis.filter(n=>n.tblPerson_id==row.id),s2=sec('Qualifikationen (Nachweise)',''),qc=S.tblQualifikationsnachweis.cols;
+if(ns.length){const tb=document.createElement('table');tb.className='ed';tb.innerHTML='<tr><th>Qualifikation</th><th>Datum</th><th>Dateilink</th><th></th></tr>';
+ns.forEach(n=>{const tr=document.createElement('tr');['tblQualifikation_id','Datum','Dateilink'].forEach(k=>{const c=qc.find(x=>x.n===k),td=document.createElement('td');td.append(ctl(c,n,(a,v)=>{setVal(n,a,v)},false));tr.append(td)});
+const td=document.createElement('td');td.innerHTML='<button class=ic type=button title="Nachweis löschen">✕</button>';td.firstChild.onclick=()=>{if(deleteRow('tblQualifikationsnachweis',n))draw()};tr.append(td);tb.append(tr)});s2.append(tb)}
+else s2.insertAdjacentHTML('beforeend','<span class=mut>Keine Nachweise erfasst.</span>');
+s2.append(adder('tblQualifikation',[],id=>{newRow('tblQualifikationsnachweis',{tblPerson_id:row.id,tblQualifikation_id:id,Datum:today()});draw()},'Qualifikation nachweisen …'));w.append(s2);
+for(const[c,n]of[['Q','Anforderungen: Qualifikationen'],['V','Vorsorge'],['U','Unterweisungen']]){const l=its.filter(i=>i.cat===c).sort(byDue);if(l.length)w.append(sec(n,l.map(i=>chip(i,esc(i.gt)+(i.due?' · '+de(i.due):''))).join('')))}
+const pr=D.tblPrüfung.filter(p=>p.tblPerson_id==row.id);if(pr.length)w.append(sec('Zuständig für Prüfungen',pr.map(p=>nch(p.Titel)).join('')))};
+draw();return w};
+const typAdder=(ex,onadd)=>{const d=document.createElement('div');d.className='addr';d.innerHTML='<input list=dlo placeholder="Objekttyp suchen …"><button class="btn pri" type=button>Hinzufügen</button>';const i=d.firstChild;
+i.onfocus=()=>{document.getElementById('dlo').innerHTML=D.tblObjekttyp.filter(p=>!ex.includes(p.id)).map(p=>`<option value="${esc(disp('tblObjekttyp',p))}">`).join('')};
+d.lastChild.onclick=()=>{const x=i.value.trim().toLowerCase(),L=D.tblObjekttyp.filter(p=>!ex.includes(p.id));let m=L.find(p=>disp('tblObjekttyp',p).toLowerCase()===x);if(!m){const u=L.filter(p=>String(p.Bezeichnung).toLowerCase()===x);if(u.length===1)m=u[0]}if(!m)return toast('Bitte einen vorhandenen Objekttyp wählen.');onadd(m.id)};return d};
+X.tblPrüfung=row=>{const w=document.createElement('div');
+const draw=()=>{w.innerHTML='';document.dispatchEvent(new Event('tlink'));
+if(D.tblPrüfung.includes(row)){const ms=D.tblPrüfungsobjekttyp.filter(m=>m.tblPrüfung_id==row.id),sc=sec('Objekttypen (Prüfung gilt für alle Objekte dieser Typen)',''),tc=S.tblPrüfungsobjekttyp.cols.find(c=>c.n==='tblObjekttyp_id');
+ms.forEach(m=>{const d=document.createElement('div');d.className='addr';d.append(ctl(tc,m,(a,v)=>{setVal(m,a,v);draw()},false));const b=document.createElement('button');b.className='ic';b.type='button';b.title='Entfernen';b.textContent='✕';b.onclick=()=>{if(deleteRow('tblPrüfungsobjekttyp',m))draw()};d.append(b);sc.append(d)});
+if(!ms.length)sc.insertAdjacentHTML('beforeend','<span class=mut>Kein Objekttyp zugeordnet.</span>');
+const miss=D.tblObjekt.filter(o=>hasT(row,o.tblObjekttyp_id)&&!D.tblPrüfungsmatrix.some(m=>m.tblObjekt_id==o.id&&m.tblPrüfung_id==row.id));
+if(miss.length){const d=document.createElement('div');d.className='warn';d.innerHTML='⚠ Diesen Objekten ist die Prüfung noch nicht zugeordnet: '+miss.map(o=>esc(disp('tblObjekt',o))).join(', ')+' <button class=btn type=button>Alle zuordnen</button>';d.querySelector('button').onclick=()=>{miss.forEach(o=>newRow('tblPrüfungsmatrix',{tblPrüfung_id:row.id,tblObjekt_id:o.id}));draw()};sc.append(d)}
+sc.append(typAdder(ms.map(m=>m.tblObjekttyp_id),id=>{newRow('tblPrüfungsobjekttyp',{tblPrüfung_id:row.id,tblObjekttyp_id:id});draw()}));w.append(sc)}
+const its=items().filter(i=>i.cat==='P'&&i.gid==row.id).sort(byDue);
+w.append(sec(`Zugeordnete Objekte (${its.length})`,its.map(i=>chip(i,esc(i.subj)+(i.due?' · '+de(i.due):''))).join('')||'<span class=mut>Noch keine Objekte in der Prüfungsmatrix.</span>'))};
+draw();return w};
+X.tblObjekt=row=>{const w=document.createElement('div');
+const draw=()=>{w.innerHTML='';
+if(!D.tblObjekt.includes(row)){w.append(sec('Prüfungen','<span class=mut>Erst den Eintrag hinzufügen, danach können Prüfungen zugeordnet werden.</span>'));return}
+const ms=D.tblPrüfungsmatrix.filter(m=>m.tblObjekt_id==row.id),its=items().filter(i=>i.cat==='P'&&i.via.includes(row.id)),sc=sec('Prüfungen dieses Objekts','');
+ms.forEach(m=>{const p=byId('tblPrüfung',m.tblPrüfung_id),it=its.find(i=>i.gid==m.tblPrüfung_id);sc.append(rmChip(disp('tblPrüfung',p)+(it&&it.due?' · '+de(it.due):''),it?'s-'+it.st:'n',it?dtxt(it):'',()=>{if(deleteRow('tblPrüfungsmatrix',m))draw()}))});
+if(!ms.length)sc.insertAdjacentHTML('beforeend','<span class=mut>Keine Prüfung zugeordnet.</span>');
+const miss=missingFor(row);
+if(miss.length){const d=document.createElement('div');d.className='warn';d.innerHTML='⚠ Laut Objekttyp „'+esc(otn(row.tblObjekttyp_id))+'“ fehlen: '+miss.map(p=>esc(disp('tblPrüfung',p))).join(', ')+' <button class=btn type=button>Alle ergänzen</button>';
+d.querySelector('button').onclick=()=>{miss.forEach(p=>newRow('tblPrüfungsmatrix',{tblPrüfung_id:p.id,tblObjekt_id:row.id}));draw()};sc.append(d)}
+sc.append(adder('tblPrüfung',ms.map(m=>m.tblPrüfung_id),id=>{newRow('tblPrüfungsmatrix',{tblPrüfung_id:id,tblObjekt_id:row.id});draw()},'Prüfung hinzufügen …'));w.append(sc)};
+draw();return w};
+const derivU=row=>{const d=document.createElement('section');d.className='sec';const its=items().filter(i=>i.cat==='U'&&i.gid==row.id),by={};its.forEach(i=>(by[i.abt||0]??=[]).push(i));
+const draw=sp=>{d.innerHTML='<h5>Auswirkung: betroffene Abteilungen und Personen</h5>'+(Object.keys(by).map(a=>{const w=by[a].reduce((m,i)=>rank[i.st]>rank[m]?i.st:m,'g');
+return`<div class=arow><span class="chip s-${w}">${esc(a==0?'(ohne Abteilung)':disp('tblAbteilung',byId('tblAbteilung',a)))}</span>`+(sp?by[a].map(i=>chip(i,esc(i.subj))).join(''):'')+'</div>'}).join('')||'<span class=mut>Über Tätigkeiten ist keine Abteilung zugeordnet.</span>')+
+`<label class=sw><input type=checkbox ${sp?'checked':''}> Personen einblenden</label>`;d.querySelector('input').onchange=e=>draw(e.target.checked)};draw(false);return d};
+X.tblUnterweisung=row=>{const w=document.createElement('div');
+const draw=()=>{w.innerHTML='';
+if(!D.tblUnterweisung.includes(row)){w.append(sec('Tätigkeiten','<span class=mut>Erst den Eintrag hinzufügen, danach können Tätigkeiten zugeordnet werden.</span>'));return}
+const ms=D.tblUnterweisungsmatrix.filter(m=>m.tblUnterweisung_id==row.id),sc=sec('Tätigkeiten (Unterweisung gilt für alle Personen mit dieser Tätigkeit)',''),tc=S.tblUnterweisungsmatrix.cols.find(c=>c.n==='tblTätigkeit_id');
+ms.forEach(m=>{const d=document.createElement('div');d.className='addr';d.append(ctl(tc,m,(a,v)=>{setVal(m,a,v);draw()},false));const b=document.createElement('button');b.className='ic';b.type='button';b.title='Entfernen';b.textContent='✕';b.onclick=()=>{if(deleteRow('tblUnterweisungsmatrix',m))draw()};d.append(b);sc.append(d)});
+if(!ms.length)sc.insertAdjacentHTML('beforeend','<span class=mut>Keine Tätigkeit zugeordnet.</span>');
+sc.append(adder('tblTätigkeit',ms.map(m=>m.tblTätigkeit_id),id=>{newRow('tblUnterweisungsmatrix',{tblUnterweisung_id:row.id,tblTätigkeit_id:id});draw()},'Tätigkeit hinzufügen …'));w.append(sc,derivU(row))};
+draw();return w};
+
+/* ---------- Eingabefelder ---------- */
+function ctl(c,row,cb,form){let el;const v=row[c.n];
+if(c.fk==='tblPerson'){el=document.createElement('input');el.setAttribute('list','dlp');el.placeholder='Suchen…';el.value=v?disp('tblPerson',byId('tblPerson',v)):''}
+else if(c.fk==='tblObjekttyp'){const hasCh=c.n==='Parent'&&D.tblObjekttyp.some(t=>t.Parent&&t.Parent==row.id),ex=c.n==='Parent'?new Set(hasCh?D.tblObjekttyp.map(t=>t.id):D.tblObjekttyp.filter(t=>t.Parent||t.id===row.id).map(t=>t.id)):new Set();el=document.createElement('input');el.setAttribute('list','dlo');el.placeholder='Suchen …';el.value=v?disp('tblObjekttyp',byId('tblObjekttyp',v)):'';el._ex=ex;if(hasCh){el.disabled=true;el.title='Dieser Typ hat Untertypen und kann deshalb keinen Parent erhalten.'}
+el.onfocus=()=>{document.getElementById('dlo').innerHTML=D.tblObjekttyp.filter(p=>!ex.has(p.id)).map(p=>`<option value="${esc(disp('tblObjekttyp',p))}">`).join('')}}
+else if(c.fk){el=document.createElement('select');el.innerHTML='<option value=""></option>'+D[c.fk].map(r=>`<option value="${r.id}">${esc(disp(c.fk,r))}</option>`).join('');el.value=v??''}
+else if(c.t==='bool'){el=document.createElement('input');el.type='checkbox';el.checked=v===true}
+else if(c.n==='Typ'){const o=['','Wunsch','Angebot','Pflicht','Eignung'];if(v&&!o.includes(v))o.push(v);el=document.createElement('select');el.innerHTML=o.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join('');el.value=v??''}
+else if(form&&(c.n==='Bericht'||c.n==='Notiz')){el=document.createElement('textarea');el.rows=4;el.value=v??''}
+else{el=document.createElement('input');el.type=isDate(c.n)?'date':c.n==='Intervall'?'number':'text';if(c.n==='Intervall')el.placeholder='Monate';el.value=/^(Dateilink|Link)/.test(c.n)?cleanLink(v):v??''}
+if(/^(Dateilink|Link)/.test(c.n)){if(linkUrl(v)){el.classList.add('lk');el.title='Doppelklick öffnet den Link in einem neuen Tab'}
+el.addEventListener('dblclick',e=>{const u=linkUrl(row[c.n]);if(!u)return;e.preventDefault();e.stopPropagation();openLink(row[c.n])})}
+if(row._new||(row._d&&c.n in row._d))el.classList.add('dirty');
+el.onchange=()=>{let nv;if(c.t==='bool')nv=el.checked;else if(c.fk==='tblPerson'){const m=D.tblPerson.find(p=>disp('tblPerson',p)===el.value);nv=m?m.id:'';if(!m)el.value=''}
+else if(c.fk==='tblObjekttyp'){const L=D.tblObjekttyp.filter(p=>!el._ex.has(p.id)),x=el.value.trim().toLowerCase();let m=L.find(p=>disp('tblObjekttyp',p).toLowerCase()===x);if(!m){const u=L.filter(p=>String(p.Bezeichnung).toLowerCase()===x);if(u.length===1)m=u[0]}nv=m?m.id:'';el.value=m?disp('tblObjekttyp',m):''}
+else if(c.fk||c.n==='Intervall')nv=el.value===''?'':Number(el.value);else nv=/^(Dateilink|Link)/.test(c.n)?cleanLink(el.value):el.value;cb(c.n,nv,el)};return el}
+const LAY={
+tblPerson:[['Stammdaten',['Vorname','Nachname','Geburtsdatum']],['Kontakt',['Telefon','Mail','Anschrift']],['Organisation',['tblStatus_id','tblAbteilung_id','Extern']]],
+tblUnterweisung:[['Unterweisung',['Titel','Intervall']],['Unterlagen',['Dateilink']]],
+tblPrüfung:[['Prüfung',['Titel','Norm']],['Turnus und Zuständigkeit',['Intervall','tblPerson_id']]],
+tblObjekt:[['Objekt',['Bezeichnung','tblObjekttyp_id','Notiz']],['Kennzeichnung',['Inventarnummer','Seriennummer']],['Verwendung',['Standort']]],
+tblAbteilung:[['Abteilung',['Bezeichnung','Standort']]],
+tblPrüfbericht:[['Prüfung',['tblObjekt_id','tblPrüfung_id','Prüfer']],['Ergebnis',['Datum','Ergebnis','NächsterTermin']],['Bericht',['Bericht','Dateilink']]],
+tblUnterweisungsbericht:[['Unterweisung',['tblUnterweisung_id','Datum','Unterweiser']],['Personen',['Teilnehmer']]],
+tblVorsorgebericht:[['Untersuchung',['tblPerson_id','tblVorsorgeuntersuchung_id','Arzt']],['Ergebnis',['Datum','Ergebnis','NächsterTermin','Dateilink']]],
+tblVorsorgeuntersuchung:[['Untersuchung',['Bezeichnung','Alt','Neu','Typ']],['Links',['LinkAMR','LinkDGUV']]],
+tblQualifikationsnachweis:[['Nachweis',['tblPerson_id','tblQualifikation_id','Datum','Dateilink']]]};
+const WIDE=new Set(['Anschrift','Notiz','Bericht','Titel','Bezeichnung','Mail']),SUGT=new Set(['Standort','Ergebnis','Norm']);
+const LABELS={'tblObjekttyp.Parent':'Übergeordneter Objekttyp','tblPrüfung.tblPerson_id':'Zuständige Person','NächsterTermin':'Nächster Termin','tblStatus_id':'Status','tblAbteilung_id':'Abteilung','LinkAMR':'Link AMR','LinkDGUV':'Link DGUV','Alt':'Alt (G-Grundsatz)','Neu':'Neu (ArbMedVV)'};
+const label=(t,c)=>LABELS[t+'.'+c.n]||LABELS[c.n]||c.lbl||c.n.replace(/^tbl|_id$/g,'');
+const HN=n=>/^(Intervall|Geburtsdatum|Datum|NächsterTermin|Mail|Dateilink|Link)/.test(n);
+function hintFor(t,c,row){const v=row[c.n];
+if(c.n==='Intervall'){const m=Number(v);if(!m)return'In Monaten';const y=Math.round(m/12*100)/100,d=Math.round(m*30.4375);return`= ${y.toLocaleString('de')} ${y===1?'Jahr':'Jahre'} · ≈ ${d.toLocaleString('de')} Tage · ≈ ${Math.round(d/7).toLocaleString('de')} Wochen`}
+if(c.n==='Geburtsdatum'&&v){const a=Math.floor((Date.now()-Date.parse(v))/31557600000);return a>=0&&a<130?`${a} Jahre alt`:''}
+if(c.n==='Datum'&&v){const d=dd(v);return d===0?'heute':d<0?`vor ${-d} Tagen`:`in ${d} Tagen`}
+if(c.n==='NächsterTermin'&&v){const d=dd(v),base=`<b class="tx-${cls(v,true)}">${d<0?-d+' Tage überfällig':d===0?'heute fällig':'in '+d+' Tagen'}</b>`;
+const p=t==='tblPrüfbericht'?byId('tblPrüfung',row.tblPrüfung_id):null;
+if(p?.Intervall&&row.Datum){const exp=addM(row.Datum,p.Intervall),diff=Math.round((Date.parse(v)-Date.parse(exp))/864e5);
+if(Math.abs(diff)>7)return`${base} · <b class="tx-y">⚠ ${Math.abs(diff)} Tage ${diff>0?'später':'früher'} als Intervall (${de(exp)})</b>`}
+return base}
+if(c.n==='Mail'&&v)return`<a href="mailto:${esc(v)}">E-Mail schreiben ↗</a>`;
+if(/^(Dateilink|Link)/.test(c.n)&&linkUrl(v))return`<a href="${esc(linkUrl(v))}" target=_blank rel=noopener>Link öffnen ↗ · Doppelklick im Feld öffnet ebenfalls</a>`;return''}
+function sugFor(t,c,row){if(t==='tblPrüfbericht'&&c.n==='NächsterTermin'){if(row.NächsterTermin)return[];const p=byId('tblPrüfung',row.tblPrüfung_id);if(!(row.Datum&&p&&p.Intervall))return[];const v=addM(row.Datum,p.Intervall);return[{v,n:0,tag:'Intervall '+p.Intervall+' Mon.',txt:de(v)}]}
+const cnt={};D[t].forEach(r=>{if(r!==row&&r[c.n]!==''&&r[c.n]!=null)cnt[r[c.n]]=(cnt[r[c.n]]||0)+1});
+let l=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([v,n])=>({v:c.fk?Number(v):v,n,txt:c.fk?disp(c.fk,byId(c.fk,v)):String(v)}));
+if(t==='tblPrüfbericht'&&c.n==='Prüfer'){const p=byId('tblPrüfung',row.tblPrüfung_id);if(p?.tblPerson_id){l=l.filter(x=>x.v!=p.tblPerson_id);l.unshift({v:p.tblPerson_id,n:0,tag:'zuständig',txt:disp('tblPerson',byId('tblPerson',p.tblPerson_id))})}}
+return l.filter(x=>String(x.v)!==String(row[c.n]))}
+function formFor(t,row,cb){const f=document.createElement('div');f.className='fm';const cols=S[t].cols.filter(c=>!c.pk),by={};cols.forEach(c=>by[c.n]=c);
+const lay=(LAY[t]||[]).map(([h,fs])=>[h,fs.filter(n=>by[n])]),used=new Set(lay.flatMap(l=>l[1])),rest=cols.map(c=>c.n).filter(n=>!used.has(n));
+if(rest.length)lay.push([LAY[t]?'Weitere Felder':(LBL[t]||t.slice(3)),rest]);
+for(const[h,fs]of lay){if(!fs.length)continue;const s=document.createElement('section');s.className='sec';s.innerHTML=`<h5>${esc(h)}</h5><div class=fgrid></div>`;
+for(const n of fs){const c=by[n],w=document.createElement('div');w.className='fld'+(WIDE.has(n)||/^(Link|Dateilink)/.test(n)?' w':'');const el=ctl(c,row,cb,true);
+if(c.t==='bool'){const l=document.createElement('label');l.className='sw';l.append(el,label(t,c));w.append(l)}
+else{const l=document.createElement('label');l.textContent=label(t,c);w.append(l,el);
+const hd=document.createElement('div');hd.className='hint';hd.innerHTML=hintFor(t,c,row);w.append(hd);let sg=null;
+if(HN(c.n))el.addEventListener('input',()=>{hd.innerHTML=hintFor(t,c,{...row,[c.n]:c.n==='Intervall'?Number(el.value):el.value});if(sg&&c.n==='NächsterTermin')sg.hidden=!!el.value});
+if((c.fk==='tblPerson'||SUGT.has(c.n)||(t==='tblPrüfbericht'&&c.n==='NächsterTermin'))&&!(t==='tblUnterweisungsbericht'&&c.n==='Teilnehmer')){const l2=sugFor(t,c,row);if(l2.length){sg=document.createElement('div');sg.className='sug';const sl=document.createElement('span');
+sl.textContent=t==='tblPrüfung'&&c.n==='tblPerson_id'?'Zuständig in anderen Prüfungen:':c.n==='NächsterTermin'?'Vorschlag gemäß Prüfungsintervall:':'Häufig verwendet:';sg.append(sl);
+l2.forEach(x=>{const b=document.createElement('button');b.type='button';b.textContent=x.txt+(x.tag?` (${x.tag})`:x.n?` · ${x.n}×`:'');b.onclick=()=>cb(c.n,x.v);sg.append(b)});w.append(sg)}}}
+s.lastChild.append(w)}f.append(s)}return f}
+
+/* ---------- Generische Tabelle (CRUD) ---------- */
+function grid(box,t,o={}){const cols=S[t].cols.filter(c=>!c.pk).concat(VC[t]||[]);let sort=o.sort||null,q='',sel=null,blank,viewRows=[];
+box.innerHTML=`<div class=tools><input class=q placeholder="Suchen…"><button class=btn>Formular ▸</button><button class="btn pb" title="Aktuelle Ansicht drucken">🖨 Drucken</button><span class=mut></span></div><div class=gw><div class=gs><table${t==='tblVorsorgeuntersuchung'?' class=vorsorge':''}><thead><tr></tr></thead><tbody></tbody></table></div><aside class=panel hidden></aside></div>`;
+const tb=box.querySelector('tbody'),pn=box.querySelector('.panel'),hr=box.querySelector('thead tr'),cnt=box.querySelector('.tools .mut');
+pn._toggle=box.querySelector('.tools .btn');const closePanel=()=>{pn.hidden=true;pn._toggle.textContent='Formular ▸'};box.querySelector('.pb').onclick=()=>printTable(t,viewRows);
+const nb=()=>({id:nextId(t),_d:{}}),val=(r,c)=>c.v?c.v(r).all:c.fk?disp(c.fk,byId(c.fk,r[c.n])):/^(Dateilink|Link)/.test(c.n)?cleanLink(r[c.n]):r[c.n]??'';
+const fillV=(td,row,c)=>{const x=c.v(row);td.title=x.title;td.firstChild.textContent=x.text};
+if(VC[t]){const lk=()=>{if(!box.isConnected){document.removeEventListener('tlink',lk);return}tb.querySelectorAll('tr').forEach(e=>{if(!e._row)return;e.querySelectorAll('td:not(:first-child)').forEach((td,i)=>{if(cols[i]&&cols[i].v)fillV(td,e._row,cols[i])})})};document.addEventListener('tlink',lk)}
+hr.innerHTML='<th>ID</th>'+cols.map(c=>`<th data-c="${c.n}">${esc(c.lbl||c.n.replace(/^tbl|_id$/g,''))}</th>`).join('');
+hr.onclick=e=>{const c=e.target.dataset.c;if(!c)return;sort=sort&&sort[0]===c?[c,-sort[1]]:[c,1];body()};
+box.querySelector('.q').oninput=e=>{q=e.target.value.toLowerCase();body()};
+box.querySelector('.tools .btn').onclick=e=>{pn.hidden=!pn.hidden;e.target.textContent=pn.hidden?'Formular ▸':'Formular ◂';pan()};
+let grp=false,draft=null;const son=[],gbs=[],gopen=new Set(),GC=GCF[t],GK=GC?GC.k:null;
+if(GC){const gb=document.createElement('button');gb.className='btn';gb.textContent=GC.b;gb.onclick=()=>{grp=!grp;gb.classList.toggle('pri',grp);gbs.forEach(x=>x.hidden=!grp);body()};box.querySelector('.tools .btn').after(gb);
+let prev=gb;(GC.subs||[]).forEach((sb,i)=>{const b=document.createElement('button');b.className='btn';b.textContent=sb.b;b.hidden=true;b.onclick=()=>{son[i]=!son[i];b.classList.toggle('pri',son[i]);body()};prev.after(b);prev=b;gbs.push(b)})}
+const outside=e=>{if(!box.isConnected){document.removeEventListener('click',outside);return}if(!sel||!e.target.isConnected||!$('#v').contains(e.target))return;if(e.target.closest('tbody tr,thead,.panel,.menu,.tools'))return;sel=null;tb.querySelector('tr.sel')?.classList.remove('sel');pan()};
+document.addEventListener('click',outside);
+function cbf(row,e,fromPanel){return(n,v)=>{if(!D[t].includes(row)){row._new=true;D[t].push(row);if(!fromPanel){blank=nb();tb.append(tr(blank))}}setVal(row,n,v);
+if(fromPanel)body();else{if(e)ref(e,row);if(!pn.hidden&&sel===row)pan()}}}
+function ref(e,row){const on=D[t].includes(row);e.querySelector('.rs').hidden=!(row._new||Object.keys(row._d||{}).length);e.querySelector('.dl').hidden=!on;e.querySelector('.id').textContent=on?row.id:'＋';
+e.querySelectorAll('td:not(:first-child)').forEach((td,i)=>{const el=td.firstChild;if(!el)return;const c=cols[i];if(c.v)return;el.classList.toggle('dirty',!!(row._new||(row._d&&c.n in row._d)))})}
+function tr(row){const e=document.createElement('tr');if(row===sel)e.className='sel';const id=document.createElement('td');
+id.innerHTML='<span class=id title="Im Formular öffnen"></span><button class="ic rs" title="Zurücksetzen">↩</button><button class="ic dl" title="Löschen">✕</button>';e.append(id);
+id.querySelector('.id').onclick=()=>{sel=row;if(pn.hidden)pn.hidden=false,box.querySelector('.tools .btn').textContent='Formular ◂';body()};
+id.querySelector('.rs').onclick=()=>{if(row._new){deleteRow(t,row);if(sel===row)sel=null}else{for(const k in row._d)row[k]=row._d[k];row._d={};setDirty()}body()};
+id.querySelector('.dl').onclick=()=>{if(confirm('Zeile wirklich löschen?')&&deleteRow(t,row)){if(sel===row)sel=null;body()}};
+const cb=cbf(row,e,false);e._row=row;cols.forEach(c=>{const td=document.createElement('td');if(c.v){const sp=document.createElement('span');sp.className='ro';td.append(sp);fillV(td,row,c)}else td.append(ctl(c,row,cb,false));e.append(td)});ref(e,row);
+e.addEventListener('click',()=>{if(sel===row)return;sel=row;tb.querySelector('tr.sel')?.classList.remove('sel');e.classList.add('sel');pan()});return e}
+function body(){let rs=D[t].filter(r=>!q||cols.map(c=>val(r,c)).join(' ').toLowerCase().includes(q));
+if(sort){const c=cols.find(c=>c.n===sort[0]);rs=rs.slice().sort((a,b)=>String(val(a,c)).localeCompare(String(val(b,c)),'de',{numeric:true})*sort[1])}
+viewRows=rs;
+tb.innerHTML='';if(grp&&GK)drawG(rs);else rs.forEach(r=>tb.append(tr(r)));blank=nb();tb.append(tr(blank));cnt.textContent=D[t].length+' Einträge';box.querySelector('.gs').style.setProperty('--c1',hr.children[0].offsetWidth+'px');pan()}
+function gsum(l){const pl=(n,a,b)=>n+' '+(n===1?a:b),mx=f=>l.map(f).filter(Boolean).sort().pop();
+if(t==='tblObjekt'){const ids=l.map(o=>o.id),za=D.tblPrüfungsmatrix.filter(m=>ids.includes(m.tblObjekt_id)).length,mi=l.reduce((n,o)=>n+missingFor(o).length,0);return pl(l.length,'Objekt','Objekte')+' · '+za+' Prüfzuordnungen'+(mi?' · ⚠ '+mi+' fehlen laut Objekttyp':'')}
+if(t==='tblQualifikationsnachweis'){const pe=new Set(l.map(r=>r.tblPerson_id)).size,d=mx(r=>r.Datum);return pl(l.length,'Nachweis','Nachweise')+' · '+pl(pe,'Person','Personen')+(d?' · letzter Nachweis '+de(d):'')}
+const vs=t==='tblVorsorgebericht',pk=vs?r=>r.tblPerson_id+'_'+r.tblVorsorgeuntersuchung_id:r=>r.tblObjekt_id+'_'+r.tblPrüfung_id,lt=new Map();
+l.forEach(r=>{const k=pk(r),o=lt.get(k);if(!o||(r.Datum||'')>(o.Datum||''))lt.set(k,r)});
+const dues=[...lt.values()].map(r=>r.NächsterTermin).filter(Boolean).sort(),ov=dues.filter(d=>d<today()).length,last=mx(r=>r.Datum);
+return pl(l.length,'Bericht','Berichte')+(vs?' · '+pl(new Set(l.map(r=>r.tblPerson_id)).size,'Person','Personen'):'')+(last?' · letzte '+(vs?'Untersuchung ':'Prüfung ')+de(last):'')+(ov?' · '+ov+' überfällig':'')+(dues.length?' · nächster Termin '+de(dues[0]):'')}
+function grow(key,label,l,lvl){const op=gopen.has(key)||!!q,e=document.createElement('tr');e.className='grp'+(lvl?' g2':'');
+e.innerHTML=`<td>${op?'▾':'▸'}</td><td>${'&emsp;'.repeat(lvl)}${esc(label)}</td><td colspan="${Math.max(1,cols.length-1)}">${esc(gsum(l))}</td>`;e.onclick=()=>{gopen.has(key)?gopen.delete(key):gopen.add(key);body()};tb.append(e);return op}
+function drawG(rs){const by=(l,f)=>{const g=new Map();l.forEach(r=>{const k=f(r);if(!g.has(k))g.set(k,[]);g.get(k).push(r)});return[...g.entries()]},srt=(a,nf)=>a.sort((x,y)=>String(nf(x[0])).localeCompare(String(nf(y[0])),'de',{numeric:true})),lv=[{k:GK,n:GC.n},...(GC.subs||[]).filter((_,i)=>son[i])];
+const go=(l,i,pk,path)=>srt(by(l,lv[i].k),x=>lv[i].n(x,pk)).forEach(([k,l2])=>{const key=path+'_'+k;if(!grow(key,lv[i].n(k,pk),l2,i))return;if(i+1<lv.length)go(l2,i+1,k,key);else l2.forEach(r=>tb.append(tr(r)))});go(rs,0,0,'g')}
+function panNew(){if(!draft)draft={_d:{}};const hd=document.createElement('div');hd.className='ph';
+hd.innerHTML='<div><h3>Neuer Eintrag</h3><span class=badge>'+esc(LBL[t]||t.slice(3))+'</span><span class="badge nw">noch nicht hinzugefügt</span></div><span class=noprint><button class="btn cl" title="Formular schließen">✕</button></span>';
+hd.querySelector('.cl').onclick=closePanel;
+const f=formFor(t,draft,(n,v)=>{draft[n]=v;pan()}),b=document.createElement('button');b.className='btn pri';b.textContent='Hinzufügen';b.style.marginTop='8px';
+b.onclick=()=>{if(!cols.some(c=>draft[c.n]!==undefined&&draft[c.n]!==''&&draft[c.n]!==false))return toast('Bitte mindestens ein Feld ausfüllen.');
+const r={...draft,id:nextId(t),_new:true,_d:{}};D[t].push(r);draft=null;setDirty();if(X[t])sel=r;toast('Eintrag hinzugefügt.');body()};pn.append(hd,f,b)}
+function pan(){if(pn.hidden)return;const gr=box.querySelector('.gs').getBoundingClientRect();pn.style.left=(gr.left+hr.children[0].offsetWidth+hr.children[1].offsetWidth)+'px';pn.style.top=document.querySelector('header').getBoundingClientRect().bottom+'px';pn.innerHTML='';if(!sel){panNew();return}
+const isNew=!D[t].includes(sel),hd=document.createElement('div');hd.className='ph';
+hd.innerHTML=`<div><h3>${esc(isNew?'Neuer Eintrag':disp(t,sel))}</h3><span class=badge>${esc(LBL[t]||t.slice(3))}</span><span class=badge>ID ${sel.id}</span>${sel._new||isNew?'<span class="badge nw">neu, nicht gespeichert</span>':''}</div><span class=noprint style="display:flex;gap:6px;flex:none">${LAY[t]&&!isNew?'<button class="btn pr" title="Druckansicht (S/W)">🖨 Druckansicht</button>':''}<button class="btn cl" title="Formular schließen">✕</button></span>`;
+hd.querySelector('.cl').onclick=closePanel;
+const pb=hd.querySelector('.pr');if(pb)pb.onclick=()=>t==='tblPerson'?printPerson(sel):printRow(t,sel);
+pn.append(hd,formFor(t,sel,cbf(sel,null,true)));if(X[t])pn.append(X[t](sel))}
+arrowHandler=e=>{const step=e.key==='ArrowUp'?-1:e.key==='ArrowDown'?1:0;
+if(step){if(!viewRows.length)return;let i=sel?viewRows.indexOf(sel):(step>0?0:viewRows.length-1);i=Math.max(0,Math.min(viewRows.length-1,i+step));sel=viewRows[i];const row=[...tb.querySelectorAll('tr')].find(x=>x._row===sel);tb.querySelector('tr.sel')?.classList.remove('sel');row?.classList.add('sel');row?.scrollIntoView({block:'nearest'});if(!pn.hidden)pan();e.preventDefault();return}
+if(e.key==='ArrowLeft'||e.key==='ArrowRight'){const row=[...tb.querySelectorAll('tr')].find(x=>x._row===sel)||tb.querySelector('tr');if(!row)return;const els=[...row.querySelectorAll('input:not([type=checkbox]),select,textarea')];if(!els.length)return;let i=els.indexOf(document.activeElement);i=i<0?(e.key==='ArrowRight'?0:els.length-1):Math.max(0,Math.min(els.length-1,i+(e.key==='ArrowRight'?1:-1)));els[i].focus();els[i].select?.();e.preventDefault()}};
+window.onresize=()=>{if(box.isConnected)pan()};body()}
+
+/* ---------- Druckansicht Person (S/W) ---------- */
+function printPerson(row){const t='tblPerson',by={};S[t].cols.forEach(c=>by[c.n]=c);
+const val=c=>c.t==='bool'?(row[c.n]?'Ja':'Nein'):c.fk?disp(c.fk,byId(c.fk,row[c.n])):isDate(c.n)?de(row[c.n]):/^(Dateilink|Link)/.test(c.n)?cleanLink(row[c.n]):row[c.n]??'';
+const secs=LAY[t].map(([h,fs])=>`<h4>${esc(h)}</h4><table class="pt nb">`+fs.filter(n=>by[n]).map(n=>`<tr><th>${esc(label(t,by[n]))}</th><td>${esc(val(by[n]))||'&nbsp;'}</td></tr>`).join('')+'</table>').join('');
+const tats=D.tblTätigkeitzuordnung.filter(z=>z.tblPerson_id==row.id).map(z=>disp('tblTätigkeit',byId('tblTätigkeit',z.tblTätigkeit_id)));
+const its=items().filter(i=>i.pers==row.id&&i.cat!=='P'),order=Object.keys(AREA).filter(k=>k!=='P');
+const sym={r:'✗ ',y:'! ',g:'✓ '};
+const rows=order.flatMap(k=>its.filter(i=>i.cat===k).sort(byDue).map(i=>`<tr><td>${esc(AREA[k].n)}</td><td>${esc(i.gt)}</td><td>${i.due?de(i.due):'–'}</td><td>${sym[i.st]}${esc(dtxt(i))}</td></tr>`)).join('');
+const pr=D.tblPrüfung.filter(p=>p.tblPerson_id==row.id).map(p=>p.Titel);
+openPrint(disp(t,row),`Personenblatt · Stand ${de(today())}`,`${secs}
+<h4>Tätigkeiten</h4><p>${tats.map(esc).join(', ')||'–'}</p>
+<h4>Unterweisungen, Qualifikationen und Vorsorge</h4>${rows?`<table class="pt pl"><thead><tr><th>Bereich</th><th>Bezeichnung</th><th>Fällig am</th><th>Status</th></tr></thead><tbody>${rows}</tbody></table>`:'<p>Keine Einträge.</p>'}
+${pr.length?`<h4>Zuständig für Prüfungen</h4><p>${pr.map(esc).join(', ')}</p>`:''}
+<table class="pt sg"><tr><td>Datum</td><td>Unterschrift Person</td><td>Unterschrift Vorgesetzte/r</td></tr></table>`)}
+
+/* ---------- Bereiche: Prüfung / Unterweisung / Vorsorge / Qualifikation ---------- */
+const AREA={
+P:{n:'Prüfungen',t:'tblPrüfung',mt:'tblPrüfungsmatrix',bt:'tblPrüfbericht',rt:'tblObjekt',rl:'Objekt',mn:'Prüfungsmatrix',rn:'Prüfbericht',xn:'Nächste Prüfungen'},
+Q:{n:'Qualifikationen',t:'tblQualifikation',mt:'tblQualifikationsmatrix',bt:'tblQualifikationsnachweis',rt:'tblTätigkeit',rl:'Tätigkeit',mn:'Qualifikationsmatrix',rn:'Qualifikationsnachweis',xn:'Fehlende Qualifikationen'},
+V:{n:'Vorsorge',t:'tblVorsorgeuntersuchung',mt:'tblVorsorgematrix',bt:'tblVorsorgebericht',rt:'tblTätigkeit',rl:'Tätigkeit',mn:'Vorsorgematrix',rn:'Vorsorgebericht',xn:'Nächste Vorsorge'},
+U:{n:'Unterweisungen',t:'tblUnterweisung',mt:'tblUnterweisungsmatrix',bt:'tblUnterweisungsbericht',rt:'tblTätigkeit',rl:'Tätigkeit',mn:'Unterweisungsmatrix',rn:'Unterweisungsbericht',xn:'Nächste Unterweisungen'}};
+const brk=(n,L=22)=>{n=String(n);if(n.length<=L)return esc(n);const m=n.length>>1;let b=-1;
+for(let d=0;d<n.length;d++){if(n[m+d]===' '){b=m+d;break}if(n[m-d]===' '){b=m-d;break}}if(b<0)b=L;return esc(n.slice(0,b).trim())+'<br>'+esc(n.slice(b).trim())};
+const matrixView=cat=>box=>{const A=AREA[cat],ck=A.t+'_id',rk=A.rt+'_id',F={};let sort=null,I=[],le=[],VR=[],VC=[],gd='',grp=false,fine=false,focusCell=null;const gopen=new Set();
+box.innerHTML=`<h2>${A.mn}</h2><div class=tools><label class=mut>Fällig vor <input type=date id=gd></label><button class=btn id=gx hidden>✕ Datumsfilter aus</button><button class=btn id=fx hidden>Alle Filter zurücksetzen</button><button class=btn id=pt title="Aktuelle Matrix drucken">🖨 Drucken</button>${cat==='P'?'<button class=btn id=gb>Nach Objekttyp gruppieren</button><button class=btn id=gf hidden>Feingruppierung (Untertypen)</button>':''}<span class=mut>Zelle: ankreuzen · Kopf: sortieren · Rechtsklick auf Kopf: filtern · Pfeiltasten: navigieren</span></div><div id=mw class=warn hidden></div><div class=gs><table class=mx></table></div>`;
+const tbl=box.querySelector('table'),mrow=(r,c)=>D[A.mt].find(m=>m[rk]==r.id&&m[ck]==c.id),$g=x=>box.querySelector(x);
+const st=(r,c)=>{if(!mrow(r,c))return{x:0};const its=I.filter(i=>i.gid==c.id&&i.via.includes(r.id));let w='',due=null;
+its.forEach(i=>{if(!w||rank[i.st]>rank[w])w=i.st});its.filter(i=>i.st===w).forEach(i=>{if(i.due&&(!due||i.due<due))due=i.due});return{x:1,due,c:w}};
+const before=(s,d)=>s.x&&(s.due?s.due<d:s.c==='r');
+const ok=(s,f)=>!f||!f.m||({X:s.x,O:!s.x,r:s.c==='r',y:s.c==='y',g:s.c==='g',n:!s.x||!s.c,due:before(s,f.d)}[f.m]);
+const CL=['hl','f_rt','f_rb','f_rl','f_rr','f_ct','f_cb','f_cl','f_cr'];
+function hi(r,c){le.forEach(x=>x.classList.remove(...CL));le=[];const rows=[...tbl.tBodies[0].rows];
+if(r!=null){const tr=rows.find(x=>x.dataset.r==r);if(tr){const cs=[...tr.cells];cs.forEach((x,i)=>{x.classList.add('f_rt','f_rb');if(!i)x.classList.add('f_rl','hl');if(i===cs.length-1)x.classList.add('f_rr');le.push(x)})}}
+if(c!=null){const th=tbl.querySelector(`th[data-p="${c}"]`);if(th){th.classList.add('hl','f_ct','f_cl','f_cr');le.push(th)}
+rows.forEach((tr,i)=>{const x=tr.querySelector(`td[data-p="${c}"]`);if(!x)return;x.classList.add('f_cl','f_cr');if(i===rows.length-1)x.classList.add('f_cb');le.push(x)})}}
+function cellH(r,c){const s=st(r,c),m=!s.x&&A.rt==='tblObjekt'&&hasT(c,r.tblObjekttyp_id);
+return`<td data-o="${r.id}" data-p="${c.id}" title="${esc(disp(A.rt,r)+' · '+disp(A.t,c)+(s.due?' · fällig '+de(s.due):'')+(m?' · FEHLT: Prüfung gehört zum Objekttyp':''))}" class="${s.x&&s.c?'s-'+s.c:''}${m?' miss':''} ${MD.has(A.mt+r.id+'_'+c.id)?'dirty':''}">${s.x?'☒':m?'⚠':'☐'}${s.x&&s.due?`<small>${s.due.slice(5,7)}/${s.due.slice(2,4)}</small>`:''}</td>`}
+function rowH(r,C){const ms=A.rt==='tblObjekt'?missingFor(r):[];return`<tr data-r="${r.id}"><td class=lab${ms.length?` title="${esc('Fehlt laut Objekttyp: '+ms.map(p=>disp(A.t,p)).join(', '))}"`:''}>${ms.length?'⚠ ':''}${esc(disp(A.rt,r))}</td>`+C.map(c=>cellH(r,c)).join('')+'</tr>'}
+function sumRow(key,label,l,C,lvl){const op=gopen.has(key);let h=`<tr class="grx${lvl?' g2':''}" data-k="${key}"><td>${'&emsp;'.repeat(lvl)}${op?'▾':'▸'} ${esc(label)} (${l.length})</td>`+C.map(c=>{const ss=l.map(r=>st(r,c)),n=ss.filter(x=>x.x).length,mc=l.filter((r,i)=>!ss[i].x&&hasT(c,r.tblObjekttyp_id)).length,cn={r:0,y:0,g:0};ss.forEach(x=>{if(x.x&&x.c)cn[x.c]++});const dues=ss.filter(x=>x.x&&x.due).map(x=>x.due).sort();
+return`<td class="${mc?'miss':''}" title="${esc(label+' · '+disp(A.t,c)+': grün '+cn.g+' · gelb '+cn.y+' · rot '+cn.r+' (zugeordnet '+n+' von '+l.length+')'+(mc?' – '+mc+' fehlen':''))}">${mc?'⚠ ':''}${['g','y','r'].filter(q=>cn[q]).map(q=>`<span class="tx-${q}">${cn[q]}</span>`).join(' / ')||(n?n:'–')}${dues.length?`<small>${dues[0].slice(5,7)}/${dues[0].slice(2,4)}</small>`:''}</td>`}).join('')+'</tr>';return{op,h}}
+function tbodyHtml(rows,C){if(!(grp&&A.rt==='tblObjekt'))return rows.map(r=>rowH(r,C)).join('');
+const gby=(l,f)=>{const g=new Map();l.forEach(r=>{const k=f(r);if(!g.has(k))g.set(k,[]);g.get(k).push(r)});return[...g.entries()]},gsrt=(a,f)=>a.sort((x,y)=>String(f(x[0])).localeCompare(String(f(y[0])),'de',{numeric:true}));let out='';
+gsrt(gby(rows,r=>ptk(r.tblObjekttyp_id)),otn).forEach(([k,l])=>{const a='k'+k,s1=sumRow(a,otn(k),l,C,0);out+=s1.h;if(!s1.op)return;
+if(fine)gsrt(gby(l,r=>r.tblObjekttyp_id||0),x=>otf(x,k)).forEach(([k2,l2])=>{const s2=sumRow(a+'_'+k2,otf(k2,k),l2,C,1);out+=s2.h;if(s2.op)out+=l2.map(r=>rowH(r,C)).join('')});else out+=l.map(r=>rowH(r,C)).join('')});return out}
+function warnMx(){const mw=$g('#mw');if(A.rt!=='tblObjekt'){mw.hidden=true;return}const ms=[];D.tblObjekt.forEach(o=>missingFor(o).forEach(p=>ms.push([o,p])));mw.hidden=!ms.length;
+mw.innerHTML=ms.length?`⚠ ${ms.length} Zuordnung(en) fehlen: Objekte sind nicht allen Prüfungen ihres Objekttyps zugeordnet (⚠ in der Matrix). <button class=btn id=fill type=button>Fehlende ergänzen</button>`:'';
+if(ms.length)$g('#fill').onclick=()=>{ms.forEach(([o,p])=>{D[A.mt].push({id:nextId(A.mt),[ck]:p.id,[rk]:o.id,_new:true,_d:{}});MD.add(A.mt+o.id+'_'+p.id)});setDirty();draw()}}
+function draw(){I=items();le=[];const C=D[A.t],R=D[A.rt];VC=C;
+let rows=R.filter(r=>{if(F._r&&!disp(A.rt,r).toLowerCase().includes(F._r.t.toLowerCase()))return false;const ss=C.map(c=>st(r,c));
+if(gd&&!ss.some(x=>before(x,gd)))return false;return C.every((c,i)=>ok(ss[i],F[c.id]))});
+if(sort)rows.sort((a,b)=>{if(sort[0]==='_r')return disp(A.rt,a).localeCompare(disp(A.rt,b),'de',{numeric:true})*sort[1];
+const k=r=>{const s=st(r,C.find(c=>c.id==sort[0]));return s.x?(s.due||'0000'):'9999'};return k(a)<k(b)?-sort[1]:k(a)>k(b)?sort[1]:0});
+VR=rows;
+const ar=id=>sort&&sort[0]==id?(sort[1]>0?' ▲':' ▼'):'';
+tbl.innerHTML=`<thead><tr><th class=rowh data-p="_r">${A.rl}${ar('_r')}${F._r?' ⏷':''}</th>`+C.map(c=>`<th data-p="${c.id}" title="${esc(disp(A.t,c))}"><div class=vt title="${esc(disp(A.t,c))}">${brk(disp(A.t,c))}${ar(c.id)}${F[c.id]?.m?' ⏷':''}</div></th>`).join('')+'</tr></thead><tbody>'+
+tbodyHtml(rows,C)+'</tbody>';
+warnMx();$g('#gx').hidden=!gd;$g('#fx').hidden=!(gd||Object.values(F).some(Boolean))}
+$g('#pt').onclick=()=>{setPageStyle(A.mn,true);openPrint(A.mn,`Stand ${de(today())}`,tbl.outerHTML)};
+$g('#gd').onchange=e=>{gd=e.target.value;draw()};const gbn=$g('#gb'),gfn=$g('#gf');if(gbn){gbn.onclick=()=>{grp=!grp;gbn.classList.toggle('pri',grp);gfn.hidden=!grp;draw()};gfn.onclick=()=>{fine=!fine;gfn.classList.toggle('pri',fine);draw()}};$g('#gx').onclick=()=>{gd='';$g('#gd').value='';draw()};
+$g('#fx').onclick=()=>{for(const k in F)delete F[k];gd='';$g('#gd').value='';draw()};
+tbl.onmouseover=e=>{const t=e.target.closest('td,th');if(!t)return;const c=t.dataset.p;hi(t.parentNode.dataset.r??null,c&&c!=='_r'?c:null)};
+tbl.onmouseleave=()=>hi(null,null);
+tbl.onclick=e=>{const gx=e.target.closest('tr.grx');if(gx){const k=gx.dataset.k;gopen.has(k)?gopen.delete(k):gopen.add(k);draw();return}const th=e.target.closest('th[data-p]'),td=e.target.closest('td[data-o]');
+if(th){const id=th.dataset.p;sort=sort&&sort[0]==id?[id,-sort[1]]:[id,1];draw()}
+if(td){const r=byId(A.rt,td.dataset.o),c=byId(A.t,td.dataset.p),m=mrow(r,c),k=A.mt+r.id+'_'+c.id;
+if(m){const had=MD.has(k);if(deleteRow(A.mt,m,()=>{if(!had)MD.add(k)}))draw()}
+else{D[A.mt].push({id:nextId(A.mt),[ck]:c.id,[rk]:r.id,_new:true,_d:{}});MD.add(k);setDirty();draw()}}};
+tbl.oncontextmenu=e=>{const th=e.target.closest('th[data-p]');if(!th)return;e.preventDefault();document.querySelector('.menu')?.remove();const id=th.dataset.p,f=F[id]||{},isR=id==='_r';
+const m=document.createElement('div');m.className='menu';m.style.left=Math.min(e.clientX,innerWidth-250)+'px';m.style.top=e.clientY+'px';
+const nm=isR?A.rl:disp(A.t,byId(A.t,id));
+m.innerHTML=isR?`<b>Filter: ${esc(nm)}</b><input class=tx placeholder="Name enthält …" value="${esc(f.t||'')}"><button class=btn>Filter aufheben</button>`:
+`<b>Filter: ${esc(nm)}</b><select><option value="">Alle</option><option value=due>Fällig vor …</option><option value=X>Nur ☒</option><option value=O>Nur ☐</option><option value=r>Nur Rot</option><option value=y>Nur Gelb</option><option value=g>Nur Grün</option><option value=n>Nur Farblos</option></select><input type=date value="${f.d||gd||today()}"><button class=btn>Filter aufheben</button>`;
+const sel=m.querySelector('select'),inp=m.querySelector('input');
+if(isR)inp.oninput=()=>{F._r=inp.value?{m:'txt',t:inp.value}:null;draw()};
+else{sel.value=f.m||'';const ap=()=>{F[id]=sel.value?{m:sel.value,d:inp.value}:null;draw()};sel.onchange=ap;inp.onchange=()=>{if(sel.value!=='due')sel.value='due';ap()}}
+m.querySelector('button').onclick=()=>{F[id]=null;draw();m.remove()};
+document.body.append(m);(isR?inp:sel).focus();setTimeout(()=>addEventListener('click',()=>m.remove(),{once:true}),0);m.onclick=e=>e.stopPropagation()};
+arrowHandler=e=>{const rows=[...tbl.tBodies[0].rows].filter(x=>x.dataset.r);if(!rows.length||!VC.length)return;
+const di={ArrowUp:[-1,0],ArrowDown:[1,0],ArrowLeft:[0,-1],ArrowRight:[0,1]}[e.key];
+if(!di&&e.key!=='Enter'&&e.key!==' ')return;
+if(di){focusCell??={r:0,c:0};focusCell.r=Math.max(0,Math.min(rows.length-1,focusCell.r+di[0]));focusCell.c=Math.max(0,Math.min(VC.length-1,focusCell.c+di[1]));e.preventDefault()}
+if(!focusCell)focusCell={r:0,c:0};const row=rows[Math.min(focusCell.r,rows.length-1)],c=VC[Math.min(focusCell.c,VC.length-1)];if(!row||!c)return;
+const td=row.querySelector(`td[data-p="${c.id}"]`);if(!td)return;hi(row.dataset.r,c.id);
+if(!di){td.click();e.preventDefault()}};
+draw()};
+
+const norm=x=>String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ß/g,'ss').toLowerCase(),tok=x=>norm(x).split(/[^a-z]+/).filter(Boolean),hasLetters=x=>/[\p{L}]/u.test(String(x||''));
+const tokensAt=x=>{const a=[];for(const m of String(x||'').matchAll(/[\p{L}]+/gu))a.push({t:norm(m[0]),s:m.index,e:m.index+m[0].length});return a};
+function personSpans(text){const T=tokensAt(text),C=[],surnames={};
+D.tblPerson.forEach(p=>{const key=tok(p.Nachname).join(' ');if(key)(surnames[key]??=[]).push(p)});
+D.tblPerson.forEach(p=>{const v=tok(p.Vorname),n=tok(p.Nachname);if(!n.length)return;const seqs=[];
+if(v.length){seqs.push([v.concat(n),0]);seqs.push([n.concat(v),0]);seqs.push([[v[0][0],...n],1]);seqs.push([[...n,v[0][0]],1])}
+if(surnames[n.join(' ')]?.length===1)seqs.push([n,2]);
+seqs.forEach(([q,w])=>{for(let i=0;i+q.length<=T.length;i++){let ok=true;for(let j=0;j<q.length;j++)if(T[i+j].t!==q[j]){ok=false;break}if(ok)C.push({i,j:i+q.length,start:T[i].s,end:T[i+q.length-1].e,p,w,len:q.length})}})});
+C.sort((a,b)=>a.i-b.i||b.len-a.len||a.w-b.w);const out=[];let last=-1;
+for(const c of C)if(c.j>last){out.push(c);last=c.j}return out}
+const splitNameGap=x=>String(x||'').replace(/[;|\t]/g,'\n').split('\n').map(l=>l.trim().replace(/^(?:und|&)\s+/i,'').replace(/\s+(?:und|&)$/i,'').trim()).filter(hasLetters);
+function formatNameLines(x){const src=String(x||'').replace(/\r\n?/g,'\n'),out=[];let pos=0;
+for(const m of personSpans(src)){out.push(...splitNameGap(src.slice(pos,m.start)));out.push(src.slice(m.start,m.end).trim());pos=m.end}
+out.push(...splitNameGap(src.slice(pos)));return out.map(l=>l.trim()).filter(hasLetters)}
+function matchLine(line){if(!hasLetters(line))return[];const L=new Set(tok(line));if(!L.size)return[];
+const P=D.tblPerson.map(p=>({p,v:tok(p.Vorname),n:tok(p.Nachname)})).filter(x=>x.n.length);
+let m=P.filter(x=>x.v.length&&x.v.concat(x.n).every(t=>L.has(t))).map(x=>({...x,w:0}));
+m=m.filter(x=>!m.some(y=>y!==x&&y.v.length+y.n.length>x.v.length+x.n.length&&x.v.concat(x.n).every(t=>y.v.concat(y.n).includes(t))));
+if(!m.length)m=P.filter(x=>x.v.length&&x.n.every(t=>L.has(t))&&L.has(x.v[0][0])).map(x=>({...x,w:1}));
+if(!m.length){const c=P.filter(x=>x.n.every(t=>L.has(t)));if(c.length===1)m=[{...c[0],w:2}]}
+return m}
+const reportView=cat=>box=>{const A=AREA[cat],t=A.bt,ck=A.t+'_id';let row={Datum:today()};
+box.innerHTML=`<h2>${A.rn}</h2><div class=card><h3>Neu eintragen</h3><div id=f></div><p><button class="btn pri">Eintragen</button></p></div><h3>Bisherige Einträge (änderbar)</h3><div id=g></div>`;
+const f=box.querySelector('#f'),draw=()=>{f.innerHTML='';f.append(formFor(t,row,cb));if(attBox)placeAtt()};
+function cb(n,v){row[n]=v;if(cat==='P'){const p=byId('tblPrüfung',row.tblPrüfung_id);if(n==='tblPrüfung_id'&&p?.tblPerson_id&&!row.Prüfer)row.Prüfer=p.tblPerson_id}draw()}
+let att={ids:[],bad:0},attBox=null,addBtn=null,ta=null,fmtTimer=null,rend=()=>{},addAtt=()=>{};
+if(cat==='U'){attBox=document.createElement('div');attBox.id='tn';attBox.className='att';
+attBox.innerHTML='<label class=mut>Anwesenheitsliste einfügen</label><div class=attw><div class=bg></div><div class=ln></div><textarea wrap=off spellcheck=false></textarea><div class=rec></div></div><div class="sum mut"></div>';
+addBtn=document.createElement('button');addBtn.type='button';addBtn.className='btn';addBtn.id='addatt';addBtn.textContent='+';addBtn.title='Namen übernehmen (bei manuell geschriebenem Namen nötig)';ta=attBox.querySelector('textarea')}
+function placeAtt(){if(!attBox)return;const sec=[...f.querySelectorAll('.sec')].find(s=>(s.querySelector('h5')?.textContent||'').trim().toLowerCase()==='personen');
+if(!sec){f.append(attBox);return}
+const fld=[...sec.querySelectorAll('.fld')].find(x=>(x.querySelector('label')?.textContent||'').trim()==='Teilnehmer');
+attBox.querySelector('.attadd')?.remove();const wrap=document.createElement('div');wrap.className='attadd';if(fld)wrap.append(fld);wrap.append(addBtn);attBox.append(wrap);
+const inp=fld?.querySelector('input');if(inp&&!inp._attBound){inp._attBound=true;inp.addEventListener('input',e=>{const v=inp.value.trim();if(!(e.inputType==='insertReplacementText'||String(e.data||'').length>1))return;const m=D.tblPerson.find(p=>disp('tblPerson',p).toLowerCase()===v.toLowerCase());if(m)addAtt(m)})}
+const fg=sec.querySelector('.fgrid');if(fg&&!fg.children.length)fg.style.display='none';sec.append(attBox)}
+if(ta){const bg=attBox.querySelector('.bg'),ln=attBox.querySelector('.ln'),rc=attBox.querySelector('.rec'),sm=attBox.querySelector('.sum');
+rend=()=>{const lines=formatNameLines(ta.value),n=Math.max(6,lines.length),ids=new Set();let bad=0;
+const res=lines.map(l=>{const m=matchLine(l);if(m.length)m.forEach(x=>ids.add(x.p.id));else bad++;return m});
+const pad=f=>Array.from({length:n},(_,i)=>f(i)).join('');
+ln.innerHTML=pad(i=>`<div>${i+1}</div>`);
+rc.innerHTML=pad(i=>`<div>${res[i]?.length?res[i].map(x=>`<span class="${x.w?'w':''}" title="${x.w===2?'nur Nachname erkannt':x.w===1?'nur Initial erkannt':'eindeutig erkannt'}">${x.w?'≈ ':'✓ '}${esc(disp('tblPerson',x.p))}</span>`).join(' · '):''}</div>`);
+bg.innerHTML=pad(i=>`<div class="${lines[i]?.trim()&&!res[i]?.length?'bad':''}"></div>`);ta.style.height=n*24+'px';
+att={ids:[...ids],bad};sm.textContent=`${ids.size} Person(en) erkannt`+(bad?` · ${bad} Zeile(n) ohne Treffer`:'')};
+const applyFormat=()=>{clearTimeout(fmtTimer);const lines=formatNameLines(ta.value),after=lines.join('\n');if(after!==ta.value){ta.value=after;ta.setSelectionRange(after.length,after.length)}rend()};
+const schedule=()=>{clearTimeout(fmtTimer);fmtTimer=setTimeout(applyFormat,500)};
+ta.oninput=()=>rend();ta.onpaste=()=>schedule();ta.onchange=()=>schedule();
+const partFld=()=>[...attBox.querySelectorAll('.fld'),...f.querySelectorAll('.fld')].find(x=>(x.querySelector('label')?.textContent||'').trim()==='Teilnehmer');
+addAtt=m=>{if(!m)return toast('Bitte einen bekannten Namen im Feld „Teilnehmer“ auswählen.');
+const name=disp('tblPerson',m),lines=formatNameLines(ta.value),inp=partFld()?.querySelector('input');
+if(!lines.some(l=>matchLine(l).some(x=>x.p.id===m.id))){lines.push(name);ta.value=lines.join('\n')}
+row.Teilnehmer='';if(inp)inp.value='';draw();rend();toast(name+' zur Anwesenheitsliste hinzugefügt.')};
+addBtn.onclick=()=>{const inp=partFld()?.querySelector('input'),v=String(inp?.value||'').trim();
+let m=D.tblPerson.find(p=>disp('tblPerson',p).toLowerCase()===v.toLowerCase());if(!m){const hit=matchLine(v);if(hit.length===1)m=hit[0].p}addAtt(m)};
+rend()}
+box.querySelector('.pri').onclick=()=>{const ids=[...att.ids];if(cat==='U'&&row.Teilnehmer&&!ids.includes(+row.Teilnehmer))ids.push(+row.Teilnehmer);
+const need=[ck,'Datum',...(cat==='P'?['tblObjekt_id']:[]),...(cat==='V'||cat==='Q'?['tblPerson_id']:[])];
+if(need.some(k=>!row[k])||(cat==='U'&&!ids.length))return toast('Bitte alle Pflichtfelder ausfüllen (Bereich, Datum, Person/Objekt).');
+if(cat==='U'&&att.bad&&!confirm(att.bad+' Zeile(n) ohne erkannten Namen werden ignoriert. Trotzdem eintragen?'))return;
+const add=x=>D[t].push({...row,...x,id:nextId(t),_new:true,_d:{}});
+if(cat==='U')ids.forEach(id=>add({Teilnehmer:id}));else add({});
+setDirty();toast('Eintrag angelegt.');V['report_'+cat](box)};
+draw();grid(box.querySelector('#g'),t,{sort:['Datum',-1]})};
+
+const nextView=cat=>box=>{const A=AREA[cat];
+box.innerHTML=`<h2>${A.xn}</h2><div class=tools><button class=btn>Drucken (A4)</button>${cat==='P'?'<button class=btn id=gb>Nach Objekttyp gruppieren</button><button class=btn id=gf hidden>Feingruppierung (Untertypen)</button>':''}</div><div id=l></div><div class="card noprint"><h3>E-Mails an ${cat==='P'?'verantwortliche':cat==='U'?'zu unterweisende':'betroffene'} Personen</h3><div id=m></div></div>`;
+box.querySelector('.btn').onclick=()=>print();
+setPageStyle(A.xn,true);
+const all=items().filter(i=>i.cat===cat&&(cat!=='Q'||i.st==='r')),gs={},blocks=[];all.forEach(i=>(gs[i.gid]??=[]).push(i));
+const lim=addM(today(),cfg.soonM);
+for(const g of Object.values(gs)){g.sort(byDue);const A0=g.filter(i=>!i.due||i.due<=lim),R0=g.filter(i=>i.due&&i.due>lim);
+if(A0.length){const k=[];if(A0.some(i=>i.due&&i.days<0))k.push('abgelaufen');if(A0.some(i=>!i.due&&!i.rep))k.push(cat==='Q'?'fehlt':'kein Bericht');if(A0.some(i=>!i.due&&i.rep))k.push('ohne Termin');if(A0.some(i=>i.due&&i.days>=0))k.push('bis '+de(lim));blocks.push({a:true,start:'',lbl:k.join(' / '),its:A0})}
+let cl=null;for(const i of R0){if(!cl||i.due>addM(cl.start,cfg.soonM)){cl={start:i.due,its:[]};blocks.push(cl)}cl.its.push(i)}}
+blocks.sort((a,b)=>(a.start||'')<(b.start||'')?-1:1);
+let grp=false,fine=false;const gopen=new Set(),rowH=(i,c,ind)=>`<tr class="${c}"><td class="${ind?'ind'+(ind>1?ind:''):''}">${esc(i.subj)}</td><td class=mut>${cat==='P'?esc(disp('tblPerson',byId('tblPerson',i.pers))):''}</td><td>${de(i.due)}</td><td class="s-${i.st}">${dtxt(i)}</td></tr>`;
+const oty=i=>objTyp(i.via[0]),gby=(l,f)=>{const g=new Map();l.forEach(r=>{const k=f(r);if(!g.has(k))g.set(k,[]);g.get(k).push(r)});return[...g.entries()]},gsrt=(a,f)=>a.sort((x,y)=>String(f(x[0])).localeCompare(String(f(y[0])),'de',{numeric:true})),
+grh=(id,label,l2,vis,ind)=>{const op=gopen.has(id),w=l2.reduce((m,i)=>rank[i.st]>rank[m]?i.st:m,'g'),dues=l2.filter(i=>i.due).map(i=>i.due).sort(),n={r:0,y:0,g:0};l2.forEach(i=>n[i.st]++);
+return`<tr class="gr${vis?'':' hid'}" data-g="${id}"><td${ind?' class=ind':''}><span class=tg>${op?'▾':'▸'}</span> ${esc(label)} (${l2.length})</td><td></td><td>${dues.length?de(dues[0]):''}</td><td class="s-${w}">${n.r?n.r+' überfällig / ohne Bericht':n.y?n.y+' bald fällig':'alle in Ordnung'}</td></tr>`};
+const render=()=>{box.querySelector('#l').innerHTML=blocks.length?'<table class=nx>'+blocks.map((b,bi)=>{const f=b.its[0],l=b.its[b.its.length-1];let rows='';
+if(cat==='P'&&grp)gsrt(gby(b.its,i=>ptk(oty(i))),otn).forEach(([k,l1])=>{const id='g'+bi+'_'+k,op=gopen.has(id);rows+=grh(id,otn(k),l1,true,0);
+if(fine)gsrt(gby(l1,oty),x=>otf(x,k)).forEach(([k2,l2])=>{const id2=id+'_'+k2,op2=gopen.has(id2);rows+=grh(id2,otf(k2,k),l2,op,1)+l2.map(i=>rowH(i,op&&op2?'':'hid',2)).join('')});
+else rows+=l1.map(i=>rowH(i,op?'':'hid',1)).join('')});
+else rows=b.its.map(i=>rowH(i,'',0)).join('');
+return`<tbody>${bi?'<tr class=sp><td colspan=4></td></tr>':''}<tr class=bh><th colspan=4><div><span>${esc(f.gt)}</span><span>${b.a?esc(b.lbl):de(f.due)+(l.due!==f.due?' – '+de(l.due):'')}</span></div></th></tr>`+rows+'</tbody>'}).join('')+'</table>':'<p class=mut>Keine Einträge.</p>';
+box.querySelectorAll('tr.gr').forEach(r=>r.onclick=()=>{const id=r.dataset.g;gopen.has(id)?gopen.delete(id):gopen.add(id);render()})};
+const gbn=box.querySelector('#gb'),gfn=box.querySelector('#gf');if(gbn){gbn.onclick=()=>{grp=!grp;gbn.classList.toggle('pri',grp);gfn.hidden=!grp;render()};gfn.onclick=()=>{fine=!fine;gfn.classList.toggle('pri',fine);render()}}
+render();
+const nx=box.querySelector('#l');let nsel=null;
+arrowHandler=e=>{const rows=[...nx.querySelectorAll('tbody tr')].filter(r=>!r.classList.contains('sp')&&!r.classList.contains('bh')&&!r.classList.contains('hid'));if(!rows.length)return;
+const step=e.key==='ArrowDown'?1:e.key==='ArrowUp'?-1:0;if(!step&&e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;
+let i=rows.indexOf(nsel);i=i<0?(step>0?0:rows.length-1):Math.max(0,Math.min(rows.length-1,i+step));nsel=rows[i];rows.forEach(r=>r.classList.remove('sel'));nsel.classList.add('sel');nsel.scrollIntoView({block:'nearest'});
+if(e.key==='ArrowLeft'||e.key==='ArrowRight'){const at=rows.indexOf(nsel),g=nsel.classList.contains('gr')?nsel:[...rows].reverse().find(r=>r.classList.contains('gr')&&rows.indexOf(r)<at);
+if(g){const id=g.dataset.g,op=gopen.has(id);e.key==='ArrowRight'?gopen.add(id):gopen.delete(id);if(op!==gopen.has(id))render()}}e.preventDefault()};
+const per={};all.filter(i=>(i.days==null&&!i.rep)||(i.days!=null&&i.days<=cfg.soonM*30)).forEach(i=>(per[i.pers]??=[]).push(i));
+box.querySelector('#m').innerHTML=Object.keys(per).map(id=>{const p=byId('tblPerson',id);if(!p)return'';
+const lines=per[id].map(i=>`- ${i.gt}${cat==='P'?' – '+i.subj:''}: ${i.due?de(i.due)+' (':'('}${dtxt(i)})`).join('\n');
+const body=cfg.mailBody.replaceAll('{name}',p.Vorname||disp('tblPerson',p)).replaceAll('{liste}',lines);
+return p.Mail?`<a class="btn" href="mailto:${encodeURIComponent(p.Mail)}?subject=${encodeURIComponent(cfg.mailSubject)}&body=${encodeURIComponent(body)}">✉ ${esc(disp('tblPerson',p))} (${per[id].length})</a> `:`<span class="btn mut" title="Keine Mailadresse hinterlegt">${esc(disp('tblPerson',p))} (${per[id].length}) – keine Mail</span> `}).join('')||'<span class=mut>Nichts fällig.</span>'};
+
+const calendarView=()=>box=>{let mon=today().slice(0,7),CAL=[];
+box.innerHTML=`<h2>Fälligkeitskalender <span id=ml class=mut></span></h2><div class=tools><button class="btn" id=calPrev>◀</button><button class="btn" id=calToday>Heute</button><button class="btn" id=calNext>▶</button><button class="btn" id=calPrint>🖨 Drucken</button><span class=mut>Alle fälligen Prüfungen, Unterweisungen und Vorsorgen des Monats · Pfeiltasten wechseln den Monat</span></div><div id=cal></div><div id=calDet class="card caldet noprint" hidden></div><div id=ohne class="card noprint"></div>`;
+const b=s=>box.querySelector(s),pt=()=>'Fälligkeitskalender '+mon+' · Stand '+de(today()),move=m=>{mon=addM(mon+'-01',m).slice(0,7);draw()};
+b('#calPrev').onclick=()=>move(-1);b('#calNext').onclick=()=>move(1);b('#calToday').onclick=()=>{mon=today().slice(0,7);draw()};
+b('#calPrint').onclick=()=>{setPageStyle(pt(),true,false);openPrint(pt(),'',b('#cal').innerHTML)};
+const show=(g,ev)=>{const i=g[0],row=(k,v)=>`<tr><th>${esc(k)}</th><td>${esc(v||'–')}</td></tr>`,src=i.cat==='P'?byId('tblPrüfung',i.gid):i.cat==='U'?byId('tblUnterweisung',i.gid):byId('tblVorsorgeuntersuchung',i.gid);
+const common=row('Bereich',AREA[i.cat].n)+row('Bezeichnung',i.gt)+(i.cat==='P'&&src?.Norm?row('Norm',src.Norm):'')+(src?.Intervall?row('Intervall',src.Intervall+' Monate'):'')+(i.cat==='P'&&i.pers?row('Zuständig',disp('tblPerson',byId('tblPerson',i.pers))):'')+(i.cat==='V'&&src?((src.Alt?row('Alt vor',src.Alt):'')+(src.Neu?row('Neu ab',src.Neu):'')+(src.Typ?row('Typ',src.Typ):'')):'')+row('Fällig am',de(i.due))+row('Status',dtxt(i))+row('Eintrag-ID',i.gid);
+const list=g.map(x=>`<tr><td>${esc(x.subj||'–')}</td><td><span class="chip s-${x.st}">${esc(dtxt(x))}</span></td></tr>`).join('');
+b('#calDet').innerHTML=`<h3>${esc(AREA[i.cat].n)}: ${esc(i.gt)} (${g.length})</h3><table class=pt>${common}</table><h4>${i.cat==='P'?'Objekte':'Personen'}</h4><table class=pt><tr><th>${i.cat==='P'?'Objekt':'Person'}</th><th>Status</th></tr>${list}</table><p><a class="btn lk" data-go="next_${i.cat}">Im Bereich öffnen ↗</a></p>`;
+b('#calDet').hidden=false;b('#cal').querySelectorAll('.ev.sel').forEach(x=>x.classList.remove('sel'));if(ev)ev.classList.add('sel');b('#calDet').scrollIntoView({block:'nearest'})};
+const jump=e=>{const ev=e.target.closest('.ev[data-i]');if(ev){const g=CAL[+ev.dataset.i];if(g?.length)show(g,ev);return}const k=e.target.closest('[data-go]')?.dataset.go;if(k)go(k)};
+b('#cal').onclick=jump;b('#calDet').onclick=jump;b('#ohne').onclick=jump;
+function draw(){setPageStyle(pt(),true,false);CAL=[];b('#calDet').hidden=true;b('#calDet').innerHTML='';const I=items().filter(i=>['P','U','V'].includes(i.cat)),by={};
+I.filter(i=>i.due).forEach(i=>(by[i.due]??=[]).push(i));
+const first=new Date(mon+'-01T00:00'),last=new Date(first.getFullYear(),first.getMonth()+1,0),start=new Date(first);start.setDate(1-((first.getDay()+6)%7));const end=new Date(last);end.setDate(last.getDate()+6-((last.getDay()+6)%7));
+b('#ml').textContent=new Intl.DateTimeFormat('de-DE',{month:'long',year:'numeric'}).format(first);
+let html='<table class=cal><thead><tr>'+['Mo','Di','Mi','Do','Fr','Sa','So'].map(x=>`<th class=ch>${x}</th>`).join('')+'</tr></thead><tbody><tr>';let cell=0;
+for(const d=new Date(start);d<=end;d.setDate(d.getDate()+1)){const ds=iso(d),ev=(by[ds]||[]).slice().sort((a,c)=>rank[c.st]-rank[a.st]||byDue(a,c)),m=new Map();ev.forEach(i=>{const k=i.cat+'_'+i.gid;if(!m.has(k))m.set(k,[]);m.get(k).push(i)});
+const gs=[...m.values()].sort((a,c)=>rank[c[0].st]-rank[a[0].st]||byDue(a[0],c[0])||String(a[0].gt).localeCompare(String(c[0].gt),'de'));
+html+=`<td class="cd${d.getMonth()!==first.getMonth()?' out':''}${ds===today()?' today':''}"><div class=dn>${d.getDate()}</div>`+
+gs.slice(0,4).map(g=>{const i=g[0];return `<button class="ev t-${i.cat}" data-i="${CAL.push(g)-1}" title="${esc(`${AREA[i.cat].n} · ${i.gt} · ${de(i.due)} · ${dtxt(i)} · ${g.length} Eintrag(e)`)}">${esc(i.gt+' ('+g.length+')')}</button>`}).join('')+
+(gs.length>4?`<span class=more>+ ${gs.length-4} weitere Gruppe(n)</span>`:'')+'</td>';
+if(++cell%7===0)html+=d<end?'</tr><tr>':'</tr>'}
+b('#cal').innerHTML=html+'</tbody></table>';
+const no=I.filter(i=>!i.due).sort((a,c)=>rank[c.st]-rank[a.st]||String(a.gt).localeCompare(String(c.gt),'de'));
+b('#ohne').innerHTML=`<details class=spoiler><summary>Ohne Termin (${no.length})</summary>`+(no.length?no.map(i=>`<div class=row><span class="chip s-${i.st}">${esc(dtxt(i))}</span><a class=lk data-go="next_${i.cat}">${esc(AREA[i.cat].n+': '+i.gt+(i.cat==='P'?' – '+i.subj:''))}</a></div>`).join(''):'<span class=mut>Keine offenen Einträge ohne Termin.</span>')+`</details>`}
+arrowHandler=e=>{if(e.key==='ArrowLeft')move(-1);else if(e.key==='ArrowRight')move(1);else if(e.key==='ArrowUp')move(-12);else if(e.key==='ArrowDown')move(12);else return;e.preventDefault()};draw()};
+
+V.dash=box=>{const I=items(),lk=(g,l)=>`<a class=lk data-go="${g}">${l}</a>`,orph=orphanRefs();
+box.innerHTML=`<h2>Dashboard <span class=dl>${lk('kal','Fälligkeitskalender')}</span></h2><div class=tiles><div class=tile><b>${D.tblPerson.filter(isActive).length}</b>aktive Personen</div><div class=tile><b>${D.tblObjekt.length}</b>Objekte</div><div class=tile><b class=tx-r>${I.filter(i=>i.st==='r').length}</b>überfällig / fehlend gesamt</div><div class=tile><b class=tx-y>${I.filter(i=>i.st==='y').length}</b>bald fällig gesamt</div></div>`+
+(orph.length?`<p class=warn>⚠ ${orph.length} Eintrag(e) zeigen auf gelöschte IDs – <a class=lk data-go=cfg>Einstellungen</a></p>`:'')+
+Object.entries(AREA).map(([k,A])=>{const its=I.filter(i=>i.cat===k),c={r:0,y:0,g:0};its.forEach(i=>c[i.st]++);const n=its.length||1;
+const mis=k==='P'?D.tblObjekt.reduce((n,o)=>n+missingFor(o).length,0):0;const op=its.filter(i=>i.st!=='g').sort((a,b)=>rank[b.st]-rank[a.st]||byDue(a,b)),top=op.slice(0,8);
+return`<section class="card dsec"><div class=dh><h3>${A.n}</h3><span class=dl>${[lk(A.t,A.n),lk('matrix_'+k,A.mn),lk('report_'+k,A.rn),lk('next_'+k,A.xn)].join(' · ')}</span></div>
+<div class=tiles><div class=tile><b class=tx-r>${c.r}</b>${k==='Q'?'fehlen':'überfällig'}</div><div class=tile><b class=tx-y>${c.y}</b>bald fällig</div><div class=tile><b class=tx-g>${c.g}</b>in Ordnung</div><div class=tile><b>${its.length}</b>Zuordnungen</div></div>
+<div class=bar><i class=b-r style="width:${c.r/n*100}%"></i><i class=b-y style="width:${c.y/n*100}%"></i><i class=b-g style="width:${c.g/n*100}%"></i></div>
+${mis?`<p class=warn>⚠ ${mis} Prüfzuordnung(en) laut Objekttyp fehlen – <a class=lk data-go="matrix_P">Prüfungsmatrix</a></p>`:''}<h4>${k==='Q'?'Fehlend':'Als Nächstes fällig'}</h4><div class=dtop>`+
+(top.map(i=>`<div class=row><span class="chip s-${i.st}">${esc(dtxt(i))}</span>${esc(i.gt)} – ${esc(i.subj)}</div>`).join('')||'<p class=mut>Alles im grünen Bereich.</p>')+
+`</div>${op.length>top.length?`<p class=mut>… und ${op.length-top.length} weitere – siehe „${A.xn}“.</p>`:''}</section>`}).join('');
+box.onclick=e=>{const k=e.target.closest('[data-go]')?.dataset.go;if(k)go(k)}};
+
+/* ---------- Einstellungen ---------- */
+V.cfg=box=>{box.innerHTML=`<h2>Einstellungen</h2><div class="cfg card"><p class=mut>Diese Werte werden im Blatt „Einstellungen“ der Excel-Datei gespeichert. Ausnahme: E-Mail-Betreff und -Text liegen nur in diesem Browser (sie enthalten z. B. den Absendernamen).</p>
+<div><label>Gelb-Schwelle in Monaten (Termin „bald fällig“)</label><input type=number min=0 data-k=warnM></div>
+<div><label>Vorlaufzeit „Nächste Prüfungen“ und E-Mails in Monaten</label><input type=number min=0 data-k=soonM></div>
+<div><label>E-Mail-Betreff (nur dieser Browser)</label><input data-k=mailSubject></div>
+<div><label>E-Mail-Text ({name}, {liste}) – nur dieser Browser</label><textarea rows=8 data-k=mailBody></textarea></div></div>`;
+box.querySelectorAll('[data-k]').forEach(e=>{e.value=cfg[e.dataset.k];e.onchange=()=>{cfg[e.dataset.k]=e.type==='number'?Number(e.value):e.value;setDirty()}})};
+function orphanCard(box){const o=orphanRefs();box.insertAdjacentHTML('beforeend','<div class="card" id=orph><h3>Prüfung auf gelöschte IDs</h3></div>');
+const c=box.querySelector('#orph');if(!o.length){c.insertAdjacentHTML('beforeend','<p class=mut>Keine Einträge, die auf gelöschte IDs zeigen.</p>');return}
+c.insertAdjacentHTML('beforeend','<p class=warn>⚠ '+o.length+' Eintrag(e) verweisen auf nicht mehr vorhandene IDs. Beim Löschen eines Eintrags werden alle verweisenden Einträge (Matrix, Berichte, Parent) geprüft.</p><ul>'+o.slice(0,30).map(x=>`<li>${esc(LBL[x.t]||x.t)}${x.r?.id!=null?' #'+esc(x.r.id):''} → ${esc(label(x.t,x.c))}: ID ${esc(x.t==='Einstellungen'?x.r.id:x.r[x.c.n])} fehlt</li>`).join('')+'</ul>'+(o.length>30?'<p class=mut>… und weitere</p>':'')+'<button class="btn" id=do>Verwaiste Einträge löschen / bereinigen</button>');
+c.querySelector('#do').onclick=()=>{let n=0;o.slice().forEach(x=>{if(x.t==='Einstellungen'){cfg.activeStatus=actList().filter(id=>id!==x.r.id).join(';');setDirty();n++}else if(deleteRow(x.t,x.r))n++});go('cfg');toast(n+' Eintrag(e) bereinigt.')}}
+
+/* ---------- Navigation ---------- */
+const NAVG=[['',[['dash','Dashboard'],['kal','Fälligkeitskalender']]],
+...Object.entries(AREA).map(([k,A])=>[A.n,[[A.t,A.n],['matrix_'+k,A.mn],['report_'+k,A.rn],['next_'+k,A.xn]]]),
+['Stammdaten',['tblPerson','tblStatus','tblAbteilung','tblObjekttyp','tblObjekt','tblTätigkeit','tblTätigkeitzuordnung'].map(t=>[t,t==='tblPerson'?'Personen':t.slice(3)])],['System',[['cfg','Einstellungen']]]];
+const LBL={};NAVG.forEach(g=>g[1].forEach(([k,l])=>LBL[k]=l));
+const NAVT={},NAVGT={};Object.entries(AREA).forEach(([k,A])=>{NAVGT[A.n]=k;[A.t,'matrix_'+k,'report_'+k,'next_'+k].forEach(a=>NAVT[a]=k)});
+for(const k in AREA){V['matrix_'+k]=matrixView(k);V['report_'+k]=reportView(k);V['next_'+k]=nextView(k)}
+V.kal=calendarView();
+function statusCard(box){const l=actList();box.insertAdjacentHTML('beforeend','<div class=card id=stc><h3>Status-Werte, die als „aktiv“ gelten</h3><p class=mut>Mehrfachauswahl. Betrifft Unterweisungen, Vorsorge, Qualifikationen und das Dashboard. Ohne Auswahl gilt jeder Status, der mit „aktiv“ beginnt. Personen ohne Status gelten immer als aktiv. Gespeichert wird die Status-ID im Blatt „Einstellungen“ (Umbenennen eines Status ist unkritisch).</p>'+
+(D.tblStatus.map(x=>`<label style="display:block;padding:2px 0"><input type=checkbox value="${x.id}" ${l.includes(String(x.id))?'checked':''}> ${esc(x.Bezeichnung)}</label>`).join('')||'<span class=mut>Noch keine Status angelegt (Stammdaten → Status).</span>')+'</div>');
+box.querySelector('#stc').onchange=()=>{cfg.activeStatus=[...box.querySelectorAll('#stc input:checked')].map(i=>i.value).join(';');setDirty()}}
+const cfg0=V.cfg;V.cfg=box=>{cfg0(box);statusCard(box);orphanCard(box);box.querySelectorAll('[data-k=mailSubject],[data-k=mailBody]').forEach(e=>{e.onchange=()=>{cfg[e.dataset.k]=e.value;saveMail();toast('E-Mail-Vorlage im Browser gespeichert.')}});box.insertAdjacentHTML('beforeend','<div class=card><h3>Excel-Ansichten (Z7)</h3><p class=mut>Legt die Blätter „Nächste Prüfungen“, „Nächste Unterweisungen“, „Nächste Vorsorge“ und „Fehlende Qualifikationen“ mit Spill-Formeln an bzw. ersetzt sie beim nächsten Speichern. Benötigt Excel 365. Ohne diese Aktion werden Blätter ohne tbl-Präfix nie angefasst.</p><button class=btn>Beim nächsten Speichern anlegen / ersetzen</button></div>');
+box.lastChild.querySelector('button').onclick=()=>{WB.views=true;setDirty();toast('Wird beim nächsten Speichern geschrieben.')}};
+function go(k){cur=k;closePrint();arrowHandler=null;$('#nav').innerHTML='<h1>Prüfplan</h1>'+NAVG.map(([g,its])=>(g?`<small class="${NAVGT[g]?'nav-'+NAVGT[g]:''}">${g}</small>`:'')+its.map(([a,b])=>`<a data-k="${a}" class="${a===k?'on':''}${NAVT[a]?' nav-'+NAVT[a]:''}">${b}</a>`).join('')).join('');
+$('#dlp').innerHTML=D.tblPerson.map(p=>`<option value="${esc(disp('tblPerson',p))}">`).join('');
+document.getElementById('pgst')?.remove();const v=$('#v');v.innerHTML='';
+if(!loaded){v.innerHTML='<div class=hero><h2>Qualifizierungs- und Prüfmatrix</h2><p class=mut>Öffne eine vorhandene Excel-Datei oder lege eine neue an. Beim Speichern werden nur die tbl-Blätter angepasst, alles andere bleibt unverändert.</p><button class="btn pri" onclick="openF()">Excel-Datei öffnen</button><button class=btn onclick="newF()">Neue Datei erstellen</button></div>';return}
+if(V[k])V[k](v);else{v.innerHTML=`<h2>${LBL[k]||k.slice(3)}</h2><div id=g></div>`;grid(v.querySelector('#g'),k)}}
+$('#nav').onclick=e=>{const k=e.target.dataset.k;if(k)go(k)};
+
+/* ---------- ZIP / XLSX: Datei wird nur gepatcht ---------- */
+let WB=null;const H='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+const dtEpoch=()=>WB?.d1904?Date.UTC(1904,0,1):Date.UTC(1899,11,30);
+const inflate=async d=>new Uint8Array(await new Response(new Blob([d]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());
+const parseX=t=>new DOMParser().parseFromString(t.replace(/^\s*(<\?xml[^>]*\?>\s*)+/,''),'application/xml');
+const U8=async e=>e.s!=null?enc.encode(e.s):e.m===0?e.raw:inflate(e.raw);
+const TX=async n=>WB.f[n]?dec.decode(await U8(WB.f[n])):null,put=(n,x)=>WB.f[n]={s:x};
+async function unzip(buf){const v=new DataView(buf),u=new Uint8Array(buf);let e=u.length-22;while(v.getUint32(e,true)!==0x06054b50)e--;
+const n=v.getUint16(e+10,true);let p=v.getUint32(e+16,true);const out={};
+for(let i=0;i<n;i++){const m=v.getUint16(p+10,true),crc0=v.getUint32(p+16,true),cs=v.getUint32(p+20,true),us=v.getUint32(p+24,true),nl=v.getUint16(p+28,true),xl=v.getUint16(p+30,true),cl=v.getUint16(p+32,true),lo=v.getUint32(p+42,true);
+const name=dec.decode(u.subarray(p+46,p+46+nl));p+=46+nl+xl+cl;const ds=lo+30+v.getUint16(lo+26,true)+v.getUint16(lo+28,true);out[name]={m,raw:u.subarray(ds,ds+cs),crc:crc0,us}}return out}
+const CT=(()=>{const t=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+const crc=b=>{let c=-1;for(const x of b)c=CT[(c^x)&255]^(c>>>8);return(c^-1)>>>0};
+function zip(files){const parts=[],cd=[];let off=0;
+for(const[n,c0]of Object.entries(files)){const c=typeof c0==='string'?{s:c0}:c0,nb=enc.encode(n);let m=0,d,cr,us;
+if(c.s!=null){d=enc.encode(c.s);cr=crc(d);us=d.length}else{m=c.m;d=c.raw;cr=c.crc;us=c.us}
+const h=new DataView(new ArrayBuffer(30)),z=new DataView(new ArrayBuffer(46));
+h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x800,true);h.setUint16(8,m,true);h.setUint32(14,cr,true);h.setUint32(18,d.length,true);h.setUint32(22,us,true);h.setUint16(26,nb.length,true);
+z.setUint32(0,0x02014b50,true);z.setUint16(4,20,true);z.setUint16(6,20,true);z.setUint16(8,0x800,true);z.setUint16(10,m,true);z.setUint32(16,cr,true);z.setUint32(20,d.length,true);z.setUint32(24,us,true);z.setUint16(28,nb.length,true);z.setUint32(42,off,true);
+parts.push(h,nb,d);cd.push(z,nb);off+=30+nb.length+d.length}
+let cs=0;cd.forEach(x=>cs+=x.byteLength);const e=new DataView(new ArrayBuffer(22));
+e.setUint32(0,0x06054b50,true);e.setUint16(8,cd.length/2,true);e.setUint16(10,cd.length/2,true);e.setUint32(12,cs,true);e.setUint32(16,off,true);
+return new Blob([...parts,...cd,e],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})}
+const colL=i=>{let s='';for(i++;i;i=((i-1)/26)|0)s=String.fromCharCode(65+(i-1)%26)+s;return s};
+const colIdx=a=>[...a.replace(/\d/g,'')].reduce((n,ch)=>n*26+ch.charCodeAt(0)-64,0)-1;
+const xe=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g,'');
+const NS='xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"',RNS='http://schemas.openxmlformats.org/officeDocument/2006/relationships';
+const emptyXml=hdr=>H+`<worksheet ${NS}><sheetData><row r="1">`+hdr.map((h,i)=>`<c r="${colL(i)}1" t="inlineStr"><is><t>${xe(h)}</t></is></c>`).join('')+'</row></sheetData></worksheet>';
+function parseSheet(doc,ss){const rows=[];[...doc.getElementsByTagName('row')].forEach((r,ri)=>{const a=[];for(const c of r.getElementsByTagName('c')){
+const col=colIdx(c.getAttribute('r')||'A'),t=c.getAttribute('t'),v=c.getElementsByTagName('v')[0]?.textContent;
+a[col]=t==='s'?ss[+v]:t==='inlineStr'?[...c.getElementsByTagName('t')].map(x=>x.textContent).join(''):t==='b'?v==='1':v==null?'':t==='str'||t==='e'?v:Number(v)}
+rows.push({r:+(r.getAttribute('r')||ri+1),a})});return rows}
+async function readX(buf){WB={f:await unzip(buf),paths:{},meta:{},views:false};const X=async n=>parseX(await TX(n));
+const ss=WB.f['xl/sharedStrings.xml']?[...(await X('xl/sharedStrings.xml')).getElementsByTagName('si')].map(s=>[...s.getElementsByTagName('t')].map(t=>t.textContent).join('')):[];
+const tg={};[...(await X('xl/_rels/workbook.xml.rels')).getElementsByTagName('Relationship')].forEach(r=>tg[r.getAttribute('Id')]=r.getAttribute('Target'));
+const out={},wx=await X('xl/workbook.xml');WB.d1904=/^(1|true)$/i.test(wx.getElementsByTagName('workbookPr')[0]?.getAttribute('date1904')||'');
+for(const s of wx.getElementsByTagName('sheet')){let p=tg[s.getAttribute('r:id')||s.getAttributeNS(RNS,'id')].replace(/^\//,'');if(!p.startsWith('xl/'))p='xl/'+p;
+const n=s.getAttribute('name');WB.paths[n]=p;out[n]=parseSheet(await X(p),ss)}return out}
+function computeMeta(w){for(const n in w){const rows=w[n];if(!rows.length)continue;const map={},dm={};
+rows[0].a.forEach((x,i)=>{if(x!==''&&x!=null)map[String(x).trim()]=i});
+for(const r of rows.slice(1))for(const k in map)if(isDate(k)){const v=r.a[map[k]];if(typeof v==='number')dm[k]='serial';else if(typeof v==='string'&&v&&dm[k]!=='serial')dm[k]='text'}
+WB.meta[n]={hrow:rows[0].r,map,dm}}}
+async function load(buf,name,file){try{loadedFile=file||null;fileStamp=stampOf(file);fileHash=hashBuf(buf);U.length=0;const w=await readX(buf);computeMeta(w);resetData();
+for(const t in S){const rows=w[t];if(!rows||!rows.length)continue;const h=rows[0].a.map(x=>typeof x==='string'?x.trim():x);
+h.forEach(x=>{if(x&&typeof x==='string'&&!S[t].cols.some(c=>c.n===x))S[t].cols.push({n:x,x:true})});
+for(const r of rows.slice(1)){const a=r.a;if(!a.some(x=>x!==''&&x!=null))continue;const o={_r:r.r};
+for(const c of S[t].cols){let v=a[h.indexOf(c.n)];if(v==null)v='';
+if(c.t==='bool')v=v===true||/^(true|wahr|ja|1|x)$/i.test(String(v));
+else if(isDate(c.n)&&typeof v==='number')v=isod(new Date(dtEpoch()+v*864e5));
+else if(isDate(c.n)&&typeof v==='string'&&/^\d\d\.\d\d\.\d{4}$/.test(v))v=v.split('.').reverse().join('-');
+else if((c.pk||c.fk)&&v!=='')v=Number(v);o[c.n]=v}
+if(o.id===''||o.id==null)o.id=nextId(t);D[t].push(o)}}
+(w.Einstellungen||[]).slice(1).forEach(r=>{const k=r.a[0],v=r.a[1];if(k in cfg&&!MK.includes(k)&&v!=null&&v!=='')cfg[k]=typeof CFG0[k]==='number'?Number(v):String(v)});
+cfgBase=JSON.parse(JSON.stringify(cfg));cfgSq=null;seq=0;const mg=migrateTypes();loaded=true;refreshDirty();$('#fn').textContent=name;go('dash');toast(mg?'Datei geladen. Objekttypen der Prüfungen wurden übernommen – bitte speichern.':'Datei geladen.')}catch(e){console.error(e);toast('Datei konnte nicht gelesen werden: '+e.message)}}
+/* --- Zellen patchen --- */
+function setCell(rr,ci,v,o){const doc=rr.ownerDocument,ns=rr.namespaceURI,r=rr.getAttribute('r'),at=x=>colIdx(x.getAttribute('r')||'A');
+let cell=[...rr.children].find(x=>at(x)===ci);
+if(!cell){cell=doc.createElementNS(ns,'c');cell.setAttribute('r',colL(ci)+r);if(o.s!=null)cell.setAttribute('s',o.s);const nx=[...rr.children].find(x=>at(x)>ci);nx?rr.insertBefore(cell,nx):rr.appendChild(cell)}
+if([...cell.children].some(x=>x.localName==='f'))return;
+[...cell.children].forEach(x=>cell.removeChild(x));cell.removeAttribute('t');
+if(v===''||v==null)return;
+const add=(n,t)=>{const e=doc.createElementNS(ns,n);if(t!=null)e.textContent=t;cell.appendChild(e);return e};
+if(typeof v==='boolean'){cell.setAttribute('t','b');add('v',v?1:0)}
+else if(typeof v==='number')add('v',v)
+else if(o.date&&o.mode==='serial'&&/^\d{4}-\d\d-\d\d$/.test(v)){add('v',Math.round((Date.UTC(+v.slice(0,4),+v.slice(5,7)-1,+v.slice(8))-dtEpoch())/864e5));if(!cell.getAttribute('s')&&o.dateS!=null)cell.setAttribute('s',o.dateS)}
+else{cell.setAttribute('t','inlineStr');const is=add('is'),t=doc.createElementNS(ns,'t');t.setAttributeNS('http://www.w3.org/XML/1998/namespace','xml:space','preserve');t.textContent=String(v);is.appendChild(t)}}
+async function patchSheet(t,cols,rows,dateS){const path=WB.paths[t];const M=WB.meta[t]??={hrow:1,map:{},dm:{}};
+const doc=parseX(await TX(path)),ns=doc.documentElement.namespaceURI,sd=doc.getElementsByTagName('sheetData')[0],all=[...sd.children];
+let hrow=all.find(r=>+r.getAttribute('r')===M.hrow);if(!hrow){hrow=doc.createElementNS(ns,'row');hrow.setAttribute('r',M.hrow);sd.insertBefore(hrow,sd.firstChild)}
+const data=all.filter(r=>+r.getAttribute('r')>M.hrow),byR={};data.forEach(r=>byR[r.getAttribute('r')]=r);const tmpl=data[data.length-1];
+let nc=Math.max(-1,...Object.values(M.map))+1;for(const c of cols)if(!(c.n in M.map)){M.map[c.n]=nc;setCell(hrow,nc++,c.n,{})}
+data.forEach(r=>sd.removeChild(r));
+const blank=()=>{const e=tmpl?tmpl.cloneNode(true):doc.createElementNS(ns,'row');[...e.children].forEach(c=>{[...c.children].forEach(x=>{if(x.localName!=='f')c.removeChild(x)});c.removeAttribute('t')});return e};
+let i=0;const place=(rr,row)=>{const n=M.hrow+1+i++;rr.setAttribute('r',n);rr.removeAttribute('spans');[...rr.children].forEach(c=>c.setAttribute('r',colL(colIdx(c.getAttribute('r')))+n));sd.appendChild(rr);if(row)row._r=n};
+for(const row of rows){const old=row._r&&byR[row._r],rr=old?old.cloneNode(true):blank();rr.setAttribute('r',M.hrow+1+i);
+for(const c of cols){const ci=M.map[c.n],ts=tmpl&&[...tmpl.children].find(x=>colIdx(x.getAttribute('r'))===ci)?.getAttribute('s');
+setCell(rr,ci,row[c.n],{s:ts,date:isDate(c.n),mode:M.dm[c.n]||(dateS!=null?'serial':'text'),dateS})}place(rr,row)}
+if(!rows.length&&tmpl)place(blank(),null);
+doc.getElementsByTagName('dimension')[0]?.remove();
+put(path,H+'\n'+new XMLSerializer().serializeToString(doc).replace(/^\s*(<\?xml[^>]*\?>\s*)+/,''));await fixTable(path,rows.length,M.hrow)}
+async function fixTable(path,n,hrow){const rx=await TX(path.replace(/(\w+\.xml)$/,'_rels/$1.rels'));if(!rx)return;
+for(const m of rx.matchAll(/Target="([^"]*tables\/[^"]+)"/g)){const tp='xl/'+m[1].replace(/^(\.\.\/|\/xl\/)/,''),x=await TX(tp);if(!x)continue;
+put(tp,x.replace(/ref="([A-Z]+)(\d+):([A-Z]+)\d+"/g,(_,a,b,c)=>`ref="${a}${b}:${c}${hrow+Math.max(n,1)}"`))}}
+async function dateStyle(){const x=await TX('xl/styles.xml');if(!x)return null;const m=x.match(/<cellXfs[^>]*>([\s\S]*?)<\/cellXfs>/);if(!m)return null;
+const xfs=m[1].match(/<xf\b[^>]*?(\/>|>[\s\S]*?<\/xf>)/g)||[],i=xfs.findIndex(a=>/numFmtId="(1[4-9]|2[0-2]|4[5-7])"/.test(a));if(i>=0)return i;
+put('xl/styles.xml',x.replace(/<cellXfs count="\d+"/,`<cellXfs count="${xfs.length+1}"`).replace('</cellXfs>','<xf numFmtId="14" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/></cellXfs>'));return xfs.length}
+function addSheet(name,xml){let n=1;while(WB.f[`xl/worksheets/sheet${n}.xml`])n++;const p=`xl/worksheets/sheet${n}.xml`,rid='rIdN'+n,sid=Math.max(0,...[...WB.wbx.matchAll(/sheetId="(\d+)"/g)].map(m=>+m[1]))+1;
+put(p,xml);WB.wbx=WB.wbx.replace('</sheets>',`<sheet xmlns:r="${RNS}" name="${xe(name)}" sheetId="${sid}" r:id="${rid}"/></sheets>`);
+WB.rels=WB.rels.replace('</Relationships>',`<Relationship Id="${rid}" Type="${RNS}/worksheet" Target="worksheets/sheet${n}.xml"/></Relationships>`);
+WB.ct=WB.ct.replace('</Types>',`<Override PartName="/${p}" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/></Types>`);WB.paths[name]=p}
+/* --- Z7: Excel-Ansichten mit Spill-Formeln --- */
+const XV={
+P:{sheet:'Nächste Prüfungen',H:['Prüfung','Objekt','Verantwortlich','Fällig am','Status'],M:['tblPrüfungsmatrix','tblObjekt_id','tblPrüfung_id'],R:['tblPrüfbericht','tblObjekt_id','tblPrüfung_id'],I:['tblPrüfung','Titel','Intervall']},
+Q:{sheet:'Fehlende Qualifikationen',H:['Qualifikation','Person'],L:['tblTätigkeitzuordnung','tblPerson_id','tblTätigkeit_id'],M:['tblQualifikationsmatrix','tblQualifikation_id','tblTätigkeit_id'],R:['tblQualifikationsnachweis','tblPerson_id','tblQualifikation_id'],I:['tblQualifikation','Titel',null]},
+V:{sheet:'Nächste Vorsorge',H:['Vorsorgeuntersuchung','Person','Fällig am','Status'],L:['tblTätigkeitzuordnung','tblPerson_id','tblTätigkeit_id'],M:['tblVorsorgematrix','tblVorsorgeuntersuchung_id','tblTätigkeit_id'],R:['tblVorsorgebericht','tblPerson_id','tblVorsorgeuntersuchung_id'],I:['tblVorsorgeuntersuchung','Bezeichnung',null]},
+U:{sheet:'Nächste Unterweisungen',H:['Unterweisung','Person','Fällig am','Status'],L:['tblTätigkeitzuordnung','tblPerson_id','tblTätigkeit_id'],M:['tblUnterweisungsmatrix','tblUnterweisung_id','tblTätigkeit_id'],R:['tblUnterweisungsbericht','Teilnehmer','tblUnterweisung_id'],I:['tblUnterweisung','Titel','Intervall']}};
+function viewFormula(c){const a=XV[c],G=(t,k)=>{const m=WB.meta[t],i=m?.map[k];return i==null?'null':`'${t}'!$${colL(i)}$${m.hrow+1}:$${colL(i)}$5000`};
+const[mt,m1,m2]=a.M,[rt,rs,ri]=a.R,[it,itt,iiv]=a.I,pn=x=>`XLOOKUP(${x},${G('tblPerson','id')},${G('tblPerson','Nachname')}&", "&${G('tblPerson','Vorname')},"")`;
+const d=[];
+if(!a.L){d.push(['v_S',`FILTER(${G(mt,m1)},${G(mt,m2)}<>"")`],['v_I',`FILTER(${G(mt,m2)},${G(mt,m2)}<>"")`])}
+else{const[lt,la,lk]=a.L;d.push(['v_st',`XLOOKUP(${G(lt,la)},${G('tblPerson','id')},${G('tblPerson','tblStatus_id')},0)`],
+['v_sb',`XLOOKUP(v_st,${G('tblStatus','id')},${G('tblStatus','Bezeichnung')},"")`],
+['v_ok',`IF(v_st=0,TRUE,${actList().length?`ISNUMBER(MATCH(v_st,{${actList().map(Number).join(',')}},0))`:'LEFT(v_sb,5)="aktiv"'})`],['v_c',`(${G(lt,lk)}<>"")*v_ok`],
+['v_la',`FILTER(${G(lt,la)},v_c)`],['v_lk',`FILTER(${G(lt,lk)},v_c)`],
+['v_ra',`FILTER(${G(mt,m1)},${G(mt,m1)}<>"")`],['v_rk',`FILTER(${G(mt,m2)},${G(mt,m1)}<>"")`],
+['v_n','ROWS(v_la)'],['v_k','ROWS(v_ra)'],['v_s','SEQUENCE(v_n*v_k)'],['v_zi','INT((v_s-1)/v_k)+1'],['v_mi','MOD(v_s-1,v_k)+1'],
+['v_kp','CHOOSEROWS(v_lk,v_zi)=CHOOSEROWS(v_rk,v_mi)'],['v_u','UNIQUE(HSTACK(FILTER(CHOOSEROWS(v_la,v_zi),v_kp),FILTER(CHOOSEROWS(v_ra,v_mi),v_kp)))'],
+['v_S','INDEX(v_u,0,1)'],['v_I','INDEX(v_u,0,2)'])}
+const rn=G(rt,'NächsterTermin');
+d.push(['v_last',`MAXIFS(${G(rt,'Datum')},${G(rt,rs)},v_S,${G(rt,ri)},v_I)`],
+['v_nx',rn==='null'?'0*v_last':`MAXIFS(${rn},${G(rt,rs)},v_S,${G(rt,ri)},v_I,${G(rt,'Datum')},v_last)`],
+['v_iv',iiv?`XLOOKUP(v_I,${G(it,'id')},${G(it,iiv)},0)`:'0*v_last'],
+['v_due','IF(v_last=0,0,IF(v_nx>0,v_nx,IF(v_iv>0,DATE(YEAR(v_last),MONTH(v_last)+v_iv,DAY(v_last)),73050)))'],
+...(c==='V'?[['v_tn',`(XLOOKUP(v_I,${G(it,'id')},${G(it,'Neu')},"")&"")`],['v_tb',`(XLOOKUP(v_I,${G(it,'id')},${G(it,itt)},"")&"")`],['v_ti','IF(v_tn="",v_tb,IF(v_tb="",v_tn,v_tn&" ("&v_tb&")"))']]:[['v_ti',`XLOOKUP(v_I,${G(it,'id')},${G(it,itt)},"")`]]),
+['v_sn',c==='P'?`XLOOKUP(v_S,${G('tblObjekt','id')},${G('tblObjekt','Bezeichnung')},"")`:pn('v_S')]);
+let fin;
+if(c==='Q')fin='IFERROR(SORTBY(FILTER(HSTACK(v_ti,v_sn),v_due=0),FILTER(v_ti,v_due=0),1),"Nichts fehlt")';
+else{d.push(['v_dd','IF((v_due=0)+(v_due>73000),"",v_due)'],['v_tx','IF(v_due=0,"kein Bericht",IF(v_due>73000,"–",IF(v_due<TODAY(),TODAY()-v_due&" Tage überfällig","noch "&(v_due-TODAY())&" Tage")))']);
+const cl=c==='P'?`v_ti,v_sn,${pn(`XLOOKUP(v_I,${G(it,'id')},${G(it,'tblPerson_id')},0)`)},v_dd,v_tx`:'v_ti,v_sn,v_dd,v_tx';
+fin=`IFERROR(SORTBY(HSTACK(${cl}),v_due,1,v_ti,1),"Keine Daten")`}
+let f='LET('+d.map(x=>x.join(',')).join(',')+','+fin+')';
+if(f.includes('null'))return null;
+f=f.replace(/\b(LET|HSTACK|SORTBY|XLOOKUP|CHOOSEROWS|UNIQUE|MAXIFS|SEQUENCE)\(/g,'_xlfn.$1(').replace(/\bFILTER\(/g,'_xlfn._xlws.FILTER(').replace(/\bv_\w+/g,'_xlpm.$&');return f}
+async function writeViews(ds){const hit=[];
+if(!WB.f['xl/metadata.xml']){put('xl/metadata.xml',H+'<metadata xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:xda="http://schemas.microsoft.com/office/spreadsheetml/2017/dynamicarray"><metadataTypes count="1"><metadataType name="XLDAPR" minSupportedVersion="120000" copy="1" pasteAll="1" pasteValues="1" merge="1" splitFirst="1" rowColShift="1" clearFormats="1" clearComments="1" assign="1" coerce="1" cellMeta="1"/></metadataTypes><futureMetadata name="XLDAPR" count="1"><bk><extLst><ext uri="{bdbb8cdc-fa1e-496e-a857-3c3f30c029c3}"><xda:dynamicArrayProperties fDynamic="1" fCollapsed="0"/></ext></extLst></bk></futureMetadata><cellMetadata count="1"><bk><rc t="1" v="0"/></bk></cellMetadata></metadata>');
+WB.ct=WB.ct.replace('</Types>','<Override PartName="/xl/metadata.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheetMetadata+xml"/></Types>');
+WB.rels=WB.rels.replace('</Relationships>',`<Relationship Id="rIdMeta" Type="${RNS}/sheetMetadata" Target="metadata.xml"/></Relationships>`)}
+for(const c in XV){const a=XV[c],f=viewFormula(c);if(!f){toast('Ansicht „'+a.sheet+'“ übersprungen (Spalten fehlen).');continue}
+const dc=a.H.indexOf('Fällig am')+1;
+const cols=a.H.map((h,i)=>`<col min="${i+1}" max="${i+1}" width="${i+1===dc?14:i===a.H.length-1&&dc?22:30}" ${i+1===dc&&ds!=null?`style="${ds}" `:''}customWidth="1"/>`).join('');
+const xml=H+`<worksheet ${NS}><cols>${cols}</cols><sheetData><row r="1">`+a.H.map((h,i)=>`<c r="${colL(i)}1" t="inlineStr"><is><t>${xe(h)}</t></is></c>`).join('')+`</row><row r="2"><c r="A2" cm="1"><f t="array" ref="A2">${xe(f)}</f></c></row></sheetData></worksheet>`;
+if(WB.paths[a.sheet])put(WB.paths[a.sheet],xml);else addSheet(a.sheet,xml)}
+WB.wbx=/<calcPr/.test(WB.wbx)?WB.wbx.replace(/<calcPr([^>]*?)\/>/,(m,x)=>`<calcPr${x.replace(/\s*fullCalcOnLoad="[^"]*"/,'')} fullCalcOnLoad="1"/>`):WB.wbx.replace(/<extLst[\s>]|<\/workbook>/,m=>'<calcPr fullCalcOnLoad="1"/>'+m)}
+async function buildXlsx(){WB.wbx=await TX('xl/workbook.xml');WB.rels=await TX('xl/_rels/workbook.xml.rels');WB.ct=await TX('[Content_Types].xml');const ds=await dateStyle();
+const jobs=[...Object.keys(S).map(t=>[t,S[t].cols,D[t]]),['Einstellungen',[{n:'Schlüssel'},{n:'Wert'}],Object.entries(cfg).filter(([k])=>!MK.includes(k)).map(([k,v])=>({Schlüssel:k,Wert:v}))]];
+for(const[t,cols,rows]of jobs){if(!WB.paths[t]){addSheet(t,emptyXml(cols.map(c=>c.n)));WB.meta[t]={hrow:1,map:Object.fromEntries(cols.map((c,i)=>[c.n,i])),dm:{}}}await patchSheet(t,cols,rows,ds)}
+if(WB.views){await writeViews(ds);WB.views=false}
+put('xl/workbook.xml',WB.wbx);put('xl/_rels/workbook.xml.rels',WB.rels);put('[Content_Types].xml',WB.ct);return zip(WB.f)}
+function blankXlsx(){return zip({'[Content_Types].xml':H+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>',
+'_rels/.rels':H+`<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="${RNS}/officeDocument" Target="xl/workbook.xml"/></Relationships>`,
+'xl/workbook.xml':H+`<workbook ${NS} xmlns:r="${RNS}"><sheets><sheet name="Einstellungen" sheetId="1" r:id="rId1"/></sheets></workbook>`,
+'xl/_rels/workbook.xml.rels':H+`<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="${RNS}/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="${RNS}/styles" Target="styles.xml"/></Relationships>`,
+'xl/worksheets/sheet1.xml':emptyXml(['Schlüssel','Wert']),
+'xl/styles.xml':H+`<styleSheet ${NS}><fonts count="1"><font><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/></cellXfs></styleSheet>`})}
+const XT=[{description:'Excel-Arbeitsmappe',accept:{'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet':['.xlsx']}}];
+const copyName=()=>(($('#fn').textContent||'Qualifizierung.xlsx').replace(/\.xlsx$/i,'')+'_Kopie.xlsx');
+async function externalChanged(){try{
+if(fh&&fileStamp){const f=await fh.getFile();return f.size!==fileStamp.size||f.lastModified!==fileStamp.lastModified}
+if(!fh&&loadedFile&&fileHash)return hashBuf(await loadedFile.arrayBuffer())!==fileHash;return false}catch(e){return false}}
+async function openF(){if(dirty&&!confirm('Ungespeicherte Änderungen verwerfen?'))return;
+if(!window.showOpenFilePicker){$('#fi').click();return}
+try{[fh]=await showOpenFilePicker({types:XT});const f=await fh.getFile();await load(await f.arrayBuffer(),fh.name,f)}catch(e){if(e.name!=='AbortError')toast(e.message)}}
+$('#fi').onchange=async e=>{const f=e.target.files[0];if(f){fh=null;await load(await f.arrayBuffer(),f.name,f)}};
+async function newF(){if(dirty&&!confirm('Ungespeicherte Änderungen verwerfen?'))return;
+try{fh=window.showSaveFilePicker?await showSaveFilePicker({suggestedName:'Qualifizierung.xlsx',types:XT}):null;const b=blankXlsx(),name=fh?.name||'Qualifizierung.xlsx';
+if(fh){const w=await fh.createWritable();await w.write(b);await w.close();const f=await fh.getFile();await load(await f.arrayBuffer(),fh.name,f)}
+else await load(await b.arrayBuffer(),name,null);await save()}catch(e){if(e.name!=='AbortError')toast(e.message)}}
+async function save(){if(!loaded)return toast('Keine Datei geöffnet.');
+let target=fh,copy=false;
+try{if(await externalChanged()){
+if(!confirm('Die Datei wurde seit dem Laden zwischenzeitlich bearbeitet (Änderungszeitpunkt oder Größe). Trotzdem überschreiben?')){
+if(!confirm('Eine Kopie mit den aktuellen Änderungen speichern? (Abbrechen = Speichern abbrechen)'))return;copy=true;target=window.showSaveFilePicker?await showSaveFilePicker({suggestedName:copyName(),types:XT}):null}}
+const b=await buildXlsx(),name=copy?(target?.name||copyName()):$('#fn').textContent;
+if(target){const w=await target.createWritable();await w.write(b);await w.close()}
+else{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+if(copy){fh=target;loadedFile=target?await target.getFile():null;$('#fn').textContent=name}
+if(fh){const f=await fh.getFile();fileStamp=stampOf(f);fileHash=hashBuf(await f.arrayBuffer())}
+else{fileStamp=null;fileHash=loadedFile?hashBuf(await loadedFile.arrayBuffer()):null}
+for(const t in D)D[t].forEach(r=>{r._d={};delete r._new;delete r._ds;delete r._sq});MD.clear();U.length=0;cfgBase=JSON.parse(JSON.stringify(cfg));cfgSq=null;seq=0;refreshDirty();go(cur);toast(copy?'Kopie gespeichert.':'Gespeichert.')}catch(e){console.error(e);toast('Speichern fehlgeschlagen: '+e.message)}}
+const editingKey=e=>/^(INPUT|SELECT|TEXTAREA)$/.test(e.target?.tagName||'')||e.target?.isContentEditable;
+$('#un').onclick=undo;$('#dirty').onclick=showChanges;refreshDirty();
+addEventListener('keydown',e=>{const mod=e.ctrlKey||e.metaKey,k=String(e.key||'').toLowerCase();
+if(mod&&k==='s'){e.preventDefault();if(editingKey(e))document.activeElement?.blur?.();save();return}
+if(e.key==='Escape'){const menu=document.querySelector('.menu');if(menu){menu.remove();e.preventDefault();return}}
+if(document.getElementById('chg')){closeChanges();e.preventDefault();return}
+if(document.getElementById('printview')){closePrint();e.preventDefault();return}
+const pn=document.querySelector('.panel:not([hidden])');if(pn){pn.hidden=true;if(pn._toggle)pn._toggle.textContent='Formular ▸';e.preventDefault();return}
+const sr=document.querySelector('#v tbody tr.sel');if(sr){sr.classList.remove('sel');e.preventDefault();return}
+if(mod&&k==='z'&&!editingKey(e)){e.preventDefault();undo();return}
+if(!editingKey(e)&&arrowHandler&&!document.querySelector('#chg,#printview')&&['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Enter',' '].includes(e.key)){arrowHandler(e);e.preventDefault()}});
+addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
+go('dash');
+</script></body></html>
