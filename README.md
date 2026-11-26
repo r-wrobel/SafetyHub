@@ -14,6 +14,7 @@ Verwaltung von regelmäßigen Prüfungen (z. B. BetrSichV, DGUV V3), Unterweisun
 * Vorsorgeuntersuchungen: Matrix, Dokumentation mit Link auf Bericht
 * Unterweisungen: Unterweisungsmatrix, Dokumentation der Teilnehmer
 * Unterstützt manuell in Excel angelegte zusätzliche Spalten (z. B. Spalte "Personalnummer" in tblPerson einfügen)
+* Undo-Historie: Ausgewählte Änderungen (also nicht chronologisch!) können rückgängig gemacht werden.
 
 # Einstieg
 1. HTML-Datei öffnen oder den Link [https://r-wrobel.github.io/SafetyHub/Prüfplan.html](https://r-wrobel.github.io/SafetyHub/Pr%C3%BCfplan.html) aufrufen. Am Besten mit Chrome/Edge/Opera für angenehmeres Speichern/Laden. Andere Browser funktionieren auch, jedoch wird beim Speichern immer ein Download-Dialog angezeigt.
