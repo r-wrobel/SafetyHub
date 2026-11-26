@@ -1,6 +1,11 @@
 # SafetyHub
 Verwaltung von regelmäßigen Prüfungen (z. B. BetrSichV, DGUV V3), Unterweisungen, Vorsorgeuntersuchungen und Qualifizierungen. 100% offline, kompatibel mit Netzwerkspeicher.
 
+| Fälligkeitskalender | Prüfungsmatrix | Druckansicht Personalblatt | Neue Unterweisung |
+|---|---|---|---|
+| ![Fälligkeitskalender](01-Fälligkeitskalender.png) | ![Prüfungsmatrix](02-Prüfmatrix.png) | ![Druckansicht Personalblatt](03-Personalblatt-Druck.png) | ![Neue Unterweisung](04-Neue_Unterweisung.png) |
+
+
 # Features
 * Dashboard: Schneller Überblick der anstehenden Prüfungen, Unterweisungen, Vorsorgeuntersuchungen oder fehlenden Qualifikationen
 * Fälligkeitskalender: Kalendarische Darstellung der anstehenden Unterweisungen/Vorsorgeuntersuchungen/Prüfungen
