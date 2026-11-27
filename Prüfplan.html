@@ -134,6 +134,9 @@ h2{color:var(--blue-color)}main a{color:var(--blue-color)}
 .cal .ev:hover{text-decoration:underline}.cal .ev.sel{outline:2px solid var(--ac);outline-offset:-2px}.cal .more{font-size:11px;color:var(--mut)}
 .caldet{margin-top:10px}.caldet[hidden]{display:none}details.spoiler{border:1px solid var(--bd);padding:8px 10px}details.spoiler>summary{cursor:pointer;font-weight:600;color:var(--blue-color)}details.spoiler[open]>summary{margin-bottom:8px}
 @media print{.cal{background:transparent;border:1px solid #000;border-collapse:collapse;border-spacing:0}.cal thead{display:table-header-group}.cal .ch,.cal .cd{border:1px solid #000;background:transparent!important}.cal .cd{height:78px;break-inside:avoid}.cal .ev{font-size:8pt;padding:1px 3px;margin:1px 0;background:transparent!important;border:0;border-left-width:3px;border-left-style:solid}.cal .ch{padding:3px}}
+.dp{color:var(--orange-color);cursor:help;font-weight:700;padding:0 2px}
+.cm{width:300px;max-height:min(80vh,520px);overflow:auto}.cm input[type=checkbox]{width:auto;padding:0}.cm .cl{max-height:220px;overflow:auto;border:1px solid var(--bd);padding:4px 6px}.cm .cl label{display:flex;gap:6px;align-items:center;padding:1px 0;white-space:nowrap}.cm .cb{display:grid;gap:6px}.cm .cb .btn{text-align:left}
+th.cf{color:var(--ac)}th.cf::after{content:" ⏷"}
 </style></head><body>
 <nav id="nav"></nav>
 <main><header><span class="t" id="fn">Keine Datei geöffnet</span><button class="btn" id="un" title="Letzte Änderung rückgängig machen" hidden>↩</button><span id="dirty" class="mut"></span>
@@ -303,6 +306,49 @@ const setDirty=()=>{Object.values(D).forEach(rs=>rs.forEach(r=>{if(r._new&&r._sq
 function setVal(row,n,v){if(row._new){row[n]=v;setDirty();return}row._d??={};row._ds??={};if(!(n in row._d)){row._d[n]=row[n]??'';row._ds[n]={before:row._d[n],sq:++seq}}row[n]=v;if(String(row._d[n]??'')===String(v??'')){delete row._d[n];delete row._ds[n]}setDirty()}
 
 const MTKEY={tblPrüfungsmatrix:['tblObjekt_id','tblPrüfung_id'],tblUnterweisungsmatrix:['tblTätigkeit_id','tblUnterweisung_id'],tblVorsorgematrix:['tblTätigkeit_id','tblVorsorgeuntersuchung_id'],tblQualifikationsmatrix:['tblTätigkeit_id','tblQualifikation_id']};
+/* ---------- Dubletten ---------- */
+const DUP={
+tblPerson:[['Name und Geburtsdatum',['Nachname','Vorname','?Geburtsdatum']],['Mailadresse',['Mail']]],
+tblObjekt:[['Inventarnummer',['Inventarnummer']],['Seriennummer',['Seriennummer']]],
+tblPrüfbericht:[['Objekt, Prüfung und Datum',['tblObjekt_id','tblPrüfung_id','Datum']]],
+tblUnterweisungsbericht:[['Teilnehmer, Unterweisung und Datum',['Teilnehmer','tblUnterweisung_id','Datum']]],
+tblVorsorgebericht:[['Person, Untersuchung und Datum',['tblPerson_id','tblVorsorgeuntersuchung_id','Datum']]],
+tblQualifikationsnachweis:[['Person, Qualifikation und Datum',['tblPerson_id','tblQualifikation_id','Datum']]],
+tblTätigkeitzuordnung:[['Person und Tätigkeit',['tblPerson_id','tblTätigkeit_id']]],
+tblPrüfungsobjekttyp:[['Prüfung und Objekttyp',['tblPrüfung_id','tblObjekttyp_id']]],
+...Object.fromEntries(Object.entries(MTKEY).map(([t,f])=>[t,[['Zuordnung',f]]])),
+tblTätigkeit:[['Bezeichnung',['Bezeichnung']]],tblAbteilung:[['Bezeichnung',['Bezeichnung']]],tblStatus:[['Bezeichnung',['Bezeichnung']]],
+tblObjekttyp:[['Bezeichnung und Parent',['Bezeichnung','?Parent']]],
+tblQualifikation:[['Titel',['Titel']]],tblUnterweisung:[['Titel',['Titel']]],tblPrüfung:[['Titel',['Titel']]],
+tblVorsorgeuntersuchung:[['Bezeichnung und Neu',['Bezeichnung','?Neu']]]};
+const dupKey=(r,fs)=>{const v=[];for(const f of fs){const o=f[0]==='?',n=o?f.slice(1):f,x=String(r[n]??'').trim();if(!x&&!o)return null;v.push(norm(x))}return v.join('|')};
+const dupGroups=t=>{const out=[];(DUP[t]||[]).forEach(([lbl,fs])=>{const g=new Map();D[t].forEach(r=>{const k=dupKey(r,fs);if(k==null)return;let l=g.get(k);if(!l)g.set(k,l=[]);l.push(r)});g.forEach(l=>{if(l.length>1)out.push({lbl,rows:l})})});return out};
+const dupFind=t=>{const m=new Map();dupGroups(t).forEach(({lbl,rows})=>rows.forEach(r=>{let l=m.get(r);if(!l)m.set(r,l=[]);l.push({lbl,others:rows.filter(x=>x!==r)})}));return m};
+const dupOf=(t,row)=>(DUP[t]||[]).map(([lbl,fs])=>{const k=dupKey(row,fs);if(k==null)return null;const o=D[t].filter(x=>x!==row&&dupKey(x,fs)===k);return o.length?{lbl,others:o}:null}).filter(Boolean);
+const dupName=(t,r)=>{if(MTKEY[t]){const k=mkey(t,r);return k?' · '+matrixDesc(k).split(': ').slice(1).join(': '):''}const n=String(disp(t,r));return n.startsWith('#')?'':' '+n};
+const dupWarn=(t,row)=>{const l=dupOf(t,row);if(!l.length)return null;const d=document.createElement('div');d.className='warn';
+d.innerHTML='⚠ Mögliche Dublette – '+l.map(x=>esc(x.lbl)+' stimmt überein mit '+x.others.slice(0,4).map(o=>esc('#'+o.id+dupName(t,o))).join(', ')+(x.others.length>4?' …':'')).join('; ');return d};
+function dupCard(box){const gs=Object.keys(DUP).flatMap(t=>dupGroups(t).map(g=>({t,...g})));
+box.insertAdjacentHTML('beforeend','<div class="card" id=dupc><h3>Dublettenprüfung</h3></div>');const c=box.querySelector('#dupc');
+if(!gs.length){c.insertAdjacentHTML('beforeend','<p class=mut>Keine möglichen Dubletten gefunden.</p>');return}
+c.insertAdjacentHTML('beforeend','<p class=warn>⚠ '+gs.length+' mögliche Dubletten-Gruppe(n). Prüfen Sie, ob die Einträge zusammengeführt oder gelöscht werden sollen.</p><ul>'+gs.slice(0,60).map(g=>`<li>${esc(LBL[g.t]||g.t.slice(3))} · ${esc(g.lbl)}: ${g.rows.map(r=>esc('#'+r.id+dupName(g.t,r))).join('; ')}</li>`).join('')+'</ul>'+(gs.length>60?'<p class=mut>… und weitere</p>':''))}
+/* ---------- Filter Abteilung / Standort ---------- */
+const FL={abt:'',sto:''};
+const sameSto=x=>norm(String(x||'').trim())===norm(FL.sto);
+const stoOfAbt=a=>String(byId('tblAbteilung',a)?.Standort||'').trim();
+const flOk=i=>(!FL.abt||i.cat==='P'||String(i.abt||0)===FL.abt)&&(!FL.sto||sameSto(i.sto));
+const itemsF=()=>items().filter(flOk);
+const personOk=p=>(!FL.abt||String(p.tblAbteilung_id||0)===FL.abt)&&(!FL.sto||sameSto(stoOfAbt(p.tblAbteilung_id)));
+const objsF=I=>D.tblObjekt.filter(o=>!FL.sto||sameSto(o.Standort));
+const stoList=()=>{const m=new Map();[...D.tblAbteilung.map(a=>a.Standort),...D.tblObjekt.map(o=>o.Standort)].forEach(x=>{const t=String(x||'').trim();if(t&&!m.has(norm(t)))m.set(norm(t),t)});return[...m.values()].sort((a,b)=>a.localeCompare(b,'de'))};
+function filterBar(onchange){const d=document.createElement('div');d.className='tools noprint';
+const abts=D.tblAbteilung.slice().sort((a,b)=>String(disp('tblAbteilung',a)).localeCompare(String(disp('tblAbteilung',b)),'de')),stos=stoList();
+if(FL.abt&&FL.abt!=='0'&&!byId('tblAbteilung',FL.abt))FL.abt='';if(FL.sto&&!stos.some(x=>norm(x)===norm(FL.sto)))FL.sto='';
+d.innerHTML='<label class=mut>Abteilung <select class=fa><option value="">Alle</option>'+abts.map(a=>`<option value="${a.id}">${esc(disp('tblAbteilung',a))}</option>`).join('')+'<option value="0">(ohne Abteilung)</option></select></label>'+
+'<label class=mut>Standort <select class=fs><option value="">Alle</option>'+stos.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join('')+'</select></label><button class=btn type=button>Filter zurücksetzen</button><span class=mut>Prüfungen werden nur nach dem Standort des Objekts gefiltert (Objekte gehören zu keiner Abteilung)</span>';
+const fa=d.querySelector('.fa'),fs=d.querySelector('.fs');fa.value=FL.abt;fs.value=FL.sto;
+fa.onchange=()=>{FL.abt=fa.value;onchange()};fs.onchange=()=>{FL.sto=fs.value;onchange()};
+d.querySelector('button').onclick=()=>{FL.abt='';FL.sto='';onchange()};return d}
 function refsTo(t,id,exclude){const out=[];
 for(const tt in S)for(const c of S[tt].cols)if(c.fk===t)for(const r of D[tt]){const v=r[c.n];if(r!==exclude&&v!==''&&v!=null&&String(v)===String(id))out.push({t:tt,c,r})}
 if(t==='tblStatus'&&actList().includes(String(id)))out.push({t:'Einstellungen',c:{n:'activeStatus'},r:null});return out}
@@ -354,20 +400,20 @@ function items(){const out=[];const iP=lastIdx('tblPrüfbericht',x=>x.tblObjekt_
 const mk=(cat,gid,gt,subj,pers,due,rep,via,x={})=>{const bad=!!due&&!okD(due);out.push({cat,gid,gt,subj,pers,due:bad?null:due,days:bad||!due?null:dd(due),st:cls(due,rep),rep,via,bad,...x})};
 D.tblPrüfungsmatrix.forEach(m=>{const p=byId('tblPrüfung',m.tblPrüfung_id),o=byId('tblObjekt',m.tblObjekt_id);if(!p||!o)return;
 const r=iP.get(o.id+'|'+p.id);
-mk('P',p.id,p.Titel,disp('tblObjekt',o),p.tblPerson_id,r?nd(r,p.Intervall):null,!!r,[o.id])});
+mk('P',p.id,p.Titel,disp('tblObjekt',o),p.tblPerson_id,r?nd(r,p.Intervall):null,!!r,[o.id],{sto:String(o.Standort||'').trim()})});
 D.tblPerson.filter(isActive).forEach(pe=>{const name=disp('tblPerson',pe),abt=pe.tblAbteilung_id;
 const acts=D.tblTätigkeitzuordnung.filter(z=>z.tblPerson_id==pe.id).map(z=>z.tblTätigkeit_id);
 const need=(mt,k)=>{const g={};D[mt].forEach(m=>{if(acts.includes(m.tblTätigkeit_id))(g[m[k]]??=new Set()).add(m.tblTätigkeit_id)});return g};
 const gu=need('tblUnterweisungsmatrix','tblUnterweisung_id');
 for(const id in gu){const u=byId('tblUnterweisung',id);if(!u)continue;const r=iU.get(pe.id+'|'+u.id);
-mk('U',u.id,u.Titel,name,pe.id,r&&r.Datum&&u.Intervall?addMs(r.Datum,u.Intervall):null,!!r&&!u.Intervall,[...gu[id]],{abt})}
+mk('U',u.id,u.Titel,name,pe.id,r&&r.Datum&&u.Intervall?addMs(r.Datum,u.Intervall):null,!!r&&!u.Intervall,[...gu[id]],{abt,sto:stoOfAbt(abt)})}
 const gq=need('tblQualifikationsmatrix','tblQualifikation_id');
 for(const id in gq){const q=byId('tblQualifikation',id);if(!q)continue;const r=iQ.get(pe.id+'|'+q.id);
-mk('Q',q.id,q.Titel,name,pe.id,null,!!r,[...gq[id]],{abt})}
+mk('Q',q.id,q.Titel,name,pe.id,null,!!r,[...gq[id]],{abt,sto:stoOfAbt(abt)})}
 const gv=need('tblVorsorgematrix','tblVorsorgeuntersuchung_id');
 for(const id in gv){const v=byId('tblVorsorgeuntersuchung',id);if(!v)continue;
 const r=iV.get(pe.id+'|'+v.id);
-mk('V',v.id,disp('tblVorsorgeuntersuchung',v),name,pe.id,r?r.NächsterTermin||null:null,!!r&&!r.NächsterTermin,[...gv[id]],{abt})}});
+mk('V',v.id,disp('tblVorsorgeuntersuchung',v),name,pe.id,r?r.NächsterTermin||null:null,!!r&&!r.NächsterTermin,[...gv[id]],{abt,sto:stoOfAbt(abt)})}});
 return out}
 const dtxt=i=>i.bad?'ungültiges Datum':i.cat==='Q'?(i.rep?'vorhanden':'fehlt'):i.due?(i.days<0?`${-i.days} Tage überfällig`:`noch ${i.days} Tage`):i.rep?'erledigt':'kein Bericht';
 const rank={r:3,y:2,g:1};
@@ -496,7 +542,7 @@ const cnt={};D[t].forEach(r=>{if(r!==row&&r[c.n]!==''&&r[c.n]!=null)cnt[r[c.n]]=
 let l=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([v,n])=>({v:c.fk?Number(v):v,n,txt:c.fk?disp(c.fk,byId(c.fk,v)):String(v)}));
 if(t==='tblPrüfbericht'&&c.n==='Prüfer'){const p=byId('tblPrüfung',row.tblPrüfung_id);if(p?.tblPerson_id){l=l.filter(x=>x.v!=p.tblPerson_id);l.unshift({v:p.tblPerson_id,n:0,tag:'zuständig',txt:disp('tblPerson',byId('tblPerson',p.tblPerson_id))})}}
 return l.filter(x=>String(x.v)!==String(row[c.n]))}
-function formFor(t,row,cb){const f=document.createElement('div');f.className='fm';const cols=S[t].cols.filter(c=>!c.pk),by={};cols.forEach(c=>by[c.n]=c);
+function formFor(t,row,cb){const f=document.createElement('div');f.className='fm';{const dw=dupWarn(t,row);if(dw)f.append(dw)}const cols=S[t].cols.filter(c=>!c.pk),by={};cols.forEach(c=>by[c.n]=c);
 const lay=(LAY[t]||[]).map(([h,fs])=>[h,fs.filter(n=>by[n])]),used=new Set(lay.flatMap(l=>l[1])),rest=cols.map(c=>c.n).filter(n=>!used.has(n));
 if(rest.length)lay.push([LAY[t]?'Weitere Felder':(LBL[t]||t.slice(3)),rest]);
 for(const[h,fs]of lay){if(!fs.length)continue;const s=document.createElement('section');s.className='sec';s.innerHTML=`<h5>${esc(h)}</h5><div class=fgrid></div>`;
@@ -514,6 +560,7 @@ s.lastChild.append(w)}f.append(s)}return f}
 function grid(box,t,o={}){const cols=S[t].cols.filter(c=>!c.pk).concat(VC[t]||[]);let sort=o.sort||null,q='',sel=null,blank,viewRows=[];
 box.innerHTML=`<div class=tools><input class=q placeholder="Suchen…"><button class=btn>Formular ▸</button><button class="btn pb" title="Aktuelle Ansicht drucken">🖨 Drucken</button><span class=mut></span></div><div class=gw><div class=gs><table${t==='tblVorsorgeuntersuchung'?' class=vorsorge':''}><thead><tr></tr></thead><tbody></tbody></table></div><aside class=panel hidden></aside></div>`;
 const tb=box.querySelector('tbody'),pn=box.querySelector('.panel'),hr=box.querySelector('thead tr'),cnt=box.querySelector('.tools .mut');
+const rf=document.createElement('button');rf.className='btn';rf.hidden=true;rf.textContent='✕ Spaltenfilter aufheben';rf.onclick=()=>{for(const k in CF)delete CF[k];cfMark();body()};box.querySelector('.pb').after(rf);
 pn._toggle=box.querySelector('.tools .btn');const closePanel=()=>{pn.hidden=true;pn._toggle.textContent='Formular ▸'};box.querySelector('.pb').onclick=()=>printTable(t,viewRows);
 const nb=()=>({id:nextId(t),_d:{}}),val=(r,c)=>c.v?c.v(r).all:c.fk?disp(c.fk,byId(c.fk,r[c.n])):/^(Dateilink|Link)/.test(c.n)?cleanLink(r[c.n]):r[c.n]??'';
 const fillV=(td,row,c)=>{const x=c.v(row);td.title=x.title;td.firstChild.textContent=x.text};
@@ -521,27 +568,58 @@ if(VC[t]){const lk=()=>{if(!box.isConnected){document.removeEventListener('tlink
 hr.innerHTML='<th>ID</th>'+cols.map(c=>`<th data-c="${c.n}">${esc(c.lbl||c.n.replace(/^tbl|_id$/g,''))}</th>`).join('');
 hr.onclick=e=>{const c=e.target.dataset.c;if(!c)return;sort=sort&&sort[0]===c?[c,-sort[1]]:[c,1];body()};
 box.querySelector('.q').oninput=e=>{q=e.target.value.toLowerCase();body()};
+hr.oncontextmenu=e=>{const th=e.target.closest('th[data-c]');if(!th)return;e.preventDefault();openCF(th.dataset.c,e)};
 box.querySelector('.tools .btn').onclick=e=>{pn.hidden=!pn.hidden;e.target.textContent=pn.hidden?'Formular ▸':'Formular ◂';pan()};
-let grp=false,draft=null;const son=[],gbs=[],gopen=new Set(),GC=GCF[t],GK=GC?GC.k:null;
+let grp=false,draft=null,DM=new Map();const CF={};const son=[],gbs=[],gopen=new Set(),GC=GCF[t],GK=GC?GC.k:null;
 if(GC){const gb=document.createElement('button');gb.className='btn';gb.textContent=GC.b;gb.onclick=()=>{grp=!grp;gb.classList.toggle('pri',grp);gbs.forEach(x=>x.hidden=!grp);body()};box.querySelector('.tools .btn').after(gb);
 let prev=gb;(GC.subs||[]).forEach((sb,i)=>{const b=document.createElement('button');b.className='btn';b.textContent=sb.b;b.hidden=true;b.onclick=()=>{son[i]=!son[i];b.classList.toggle('pri',son[i]);body()};prev.after(b);prev=b;gbs.push(b)})}
 const outside=e=>{if(!box.isConnected){document.removeEventListener('click',outside);return}if(!sel||!e.target.isConnected||!$('#v').contains(e.target))return;if(e.target.closest('tbody tr,thead,.panel,.menu,.tools'))return;sel=null;tb.querySelector('tr.sel')?.classList.remove('sel');pan()};
 document.addEventListener('click',outside);
 function cbf(row,e,fromPanel){return(n,v)=>{if(!D[t].includes(row)){row.id=nextId(t);row._new=true;D[t].push(row);if(!fromPanel){blank=nb();tb.append(tr(blank))}}setVal(row,n,v);
-if(fromPanel)body();else{if(e)ref(e,row);if(!pn.hidden&&sel===row)pan()}}}
-function ref(e,row){const on=D[t].includes(row);e.querySelector('.rs').hidden=!(row._new||Object.keys(row._d||{}).length);e.querySelector('.dl').hidden=!on;e.querySelector('.id').textContent=on?row.id:'＋';
+if(fromPanel)body();else{if(e){DM=dupFind(t);ref(e,row)}if(!pn.hidden&&sel===row)pan()}}}
+function ref(e,row){const on=D[t].includes(row);e.querySelector('.rs').hidden=!(row._new||Object.keys(row._d||{}).length);e.querySelector('.dl').hidden=!on;e.querySelector('.id').textContent=on?row.id:'＋';{const dp=e.querySelector('.dp'),x=DM.get(row);dp.hidden=!x;dp.title=x?'Mögliche Dublette – '+x.map(d=>d.lbl+': '+d.others.slice(0,4).map(o=>'#'+o.id).join(', ')).join('; '):''}
 e.querySelectorAll('td:not(:first-child)').forEach((td,i)=>{const el=td.firstChild;if(!el)return;const c=cols[i];if(c.v)return;el.classList.toggle('dirty',!!(row._new||(row._d&&c.n in row._d)))})}
 function tr(row){const e=document.createElement('tr');if(row===sel)e.className='sel';const id=document.createElement('td');
-id.innerHTML='<span class=id title="Im Formular öffnen"></span><button class="ic rs" title="Zurücksetzen">↩</button><button class="ic dl" title="Löschen">✕</button>';e.append(id);
+id.innerHTML='<span class=id title="Im Formular öffnen"></span><span class=dp hidden>⚠</span><button class="ic rs" title="Zurücksetzen">↩</button><button class="ic dl" title="Löschen">✕</button>';e.append(id);
 id.querySelector('.id').onclick=()=>{sel=row;if(pn.hidden)pn.hidden=false,box.querySelector('.tools .btn').textContent='Formular ◂';body()};
 id.querySelector('.rs').onclick=()=>{if(row._new){deleteRow(t,row);if(sel===row)sel=null}else{for(const k in row._d)row[k]=row._d[k];row._d={};setDirty()}body()};
 id.querySelector('.dl').onclick=()=>{if(confirm('Zeile wirklich löschen?')&&deleteRow(t,row)){if(sel===row)sel=null;body()}};
 const cb=cbf(row,e,false);e._row=row;cols.forEach(c=>{const td=document.createElement('td');if(c.v){const sp=document.createElement('span');sp.className='ro';td.append(sp);fillV(td,row,c)}else td.append(ctl(c,row,cb,false));e.append(td)});ref(e,row);
 e.addEventListener('click',()=>{if(sel===row)return;sel=row;tb.querySelector('tr.sel')?.classList.remove('sel');e.classList.add('sel');pan()});return e}
-function body(){let rs=D[t].filter(r=>!q||cols.map(c=>val(r,c)).join(' ').toLowerCase().includes(q));
+const fv=(r,c)=>c.v?String(c.v(r).all||''):c.t==='bool'?(r[c.n]?'Ja':'Nein'):c.fk?String(disp(c.fk,byId(c.fk,r[c.n]))):String(/^(Dateilink|Link)/.test(c.n)?cleanLink(r[c.n]):r[c.n]??'');
+const isDC=c=>isDate(c.n)&&!c.fk&&!c.v&&c.t!=='bool';
+const cfOk=r=>{for(const c of cols){const f=CF[c.n];if(!f)continue;const v=fv(r,c);if(f.hide){if(f.hide.has(v))return false}else if(okD(v)){if((f.from&&v<f.from)||(f.to&&v>f.to))return false}else if(!f.empty)return false}return true};
+const cfMark=()=>{hr.querySelectorAll('th[data-c]').forEach(th=>th.classList.toggle('cf',!!CF[th.dataset.c]));rf.hidden=!Object.keys(CF).length};
+function openCF(cn,ev){const c=cols.find(x=>x.n===cn);if(!c)return;document.querySelector('.menu')?.remove();
+const m=document.createElement('div');m.className='menu cm';m.style.left=Math.max(4,Math.min(ev.clientX,innerWidth-320))+'px';m.style.top=Math.max(4,Math.min(ev.clientY,innerHeight-460))+'px';
+const title=esc(label(t,c));let first;
+if(isDC(c)){const ds=D[t].map(r=>fv(r,c)).filter(okD).sort(),mn=ds[0]||'',mx=ds[ds.length-1]||'',f=CF[cn]||{from:mn,to:mx,empty:true};
+m.innerHTML=`<b>Filter: ${title}</b><label class=mut>Von <input type=date class=df min="${mn}" max="${mx}"></label><label class=mut>Bis <input type=date class=dt min="${mn}" max="${mx}"></label><label class=mut><input type=checkbox class=dz> Leere Werte einschließen</label><button class=btn type=button>Filter aufheben</button>`+(mn?'':'<span class=mut>Keine gültigen Datumswerte vorhanden.</span>');
+const df=m.querySelector('.df'),dt=m.querySelector('.dt'),dz=m.querySelector('.dz');df.value=f.from||mn;dt.value=f.to||mx;dz.checked=f.empty!==false;
+const ap=()=>{const g={from:df.value||mn,to:dt.value||mx,empty:dz.checked};if(g.from<=mn&&g.to>=mx&&g.empty)delete CF[cn];else CF[cn]=g;cfMark();body()};
+df.onchange=dt.onchange=dz.onchange=ap;m.querySelector('button').onclick=()=>{delete CF[cn];cfMark();body();m.remove()};first=df}
+else{const cnt2=new Map();D[t].forEach(r=>{const v=fv(r,c);cnt2.set(v,(cnt2.get(v)||0)+1)});
+const vals=[...cnt2.keys()].sort((a,b)=>a===''?-1:b===''?1:a.localeCompare(b,'de',{numeric:true}));
+m.innerHTML=`<b>Filter: ${title}</b><input class=cq placeholder="Suchen …"><div class=cl></div><div class=cb><button class=btn type=button data-a=only>Nur Suchergebnisse anzeigen</button><button class=btn type=button data-a=hide>Suchergebnisse ausblenden</button><button class=btn type=button data-a=show>Suchergebnisse einblenden</button><button class=btn type=button data-a=reset>Filter aufheben</button></div>`;
+const qi=m.querySelector('.cq'),cl=m.querySelector('.cl');
+const hits=()=>{const x=norm(qi.value.trim());return vals.filter(v=>!x||norm(v===''?'(leer)':v).includes(x))};
+const hs=()=>(CF[cn]||(CF[cn]={hide:new Set()})).hide;
+const drawL=()=>{const h=hits(),hd=CF[cn]&&CF[cn].hide;cl._h=h;cl.innerHTML=(h.slice(0,400).map((v,i)=>`<label><input type=checkbox data-i="${i}" ${hd&&hd.has(v)?'':'checked'}> ${esc(v===''?'(leer)':v)} <span class=mut>(${cnt2.get(v)})</span></label>`).join('')||'<span class=mut>Keine Treffer.</span>')+(h.length>400?`<span class=mut>… ${h.length-400} weitere – Suche eingrenzen</span>`:'')};
+const fin=()=>{if(CF[cn]&&!CF[cn].hide.size)delete CF[cn];cfMark();body();drawL()};
+cl.onchange=e=>{const i=e.target.dataset.i;if(i==null)return;const v=cl._h[+i],sv=hs();e.target.checked?sv.delete(v):sv.add(v);fin()};
+m.querySelector('.cb').onclick=e=>{const a=e.target.dataset&&e.target.dataset.a;if(!a)return;
+if(a==='reset'){delete CF[cn];fin();return}
+const h=hits(),hh=new Set(h),sv=hs();
+if(a==='only'){if(!h.length){fin();return toast('Keine Treffer.')}sv.clear();vals.forEach(v=>{if(!hh.has(v))sv.add(v)})}
+else if(a==='hide')h.forEach(v=>sv.add(v));
+else h.forEach(v=>sv.delete(v));
+fin()};
+qi.oninput=drawL;drawL();first=qi}
+document.body.append(m);first.focus();setTimeout(()=>addEventListener('click',()=>m.remove(),{once:true}),0);m.onclick=e=>e.stopPropagation()}
+function body(){DM=dupFind(t);cfMark();let rs=D[t].filter(r=>(!q||cols.map(c=>val(r,c)).join(' ').toLowerCase().includes(q))&&cfOk(r));
 if(sort){const c=cols.find(c=>c.n===sort[0]);rs=rs.slice().sort((a,b)=>String(val(a,c)).localeCompare(String(val(b,c)),'de',{numeric:true})*sort[1])}
 viewRows=rs;
-tb.innerHTML='';if(grp&&GK)drawG(rs);else rs.forEach(r=>tb.append(tr(r)));blank=nb();tb.append(tr(blank));cnt.textContent=D[t].length+' Einträge';box.querySelector('.gs').style.setProperty('--c1',hr.children[0].offsetWidth+'px');pan()}
+tb.innerHTML='';if(grp&&GK)drawG(rs);else rs.forEach(r=>tb.append(tr(r)));blank=nb();tb.append(tr(blank));cnt.textContent=rs.length===D[t].length?D[t].length+' Einträge':rs.length+' von '+D[t].length+' Einträgen';box.querySelector('.gs').style.setProperty('--c1',hr.children[0].offsetWidth+'px');pan()}
 function gsum(l){const pl=(n,a,b)=>n+' '+(n===1?a:b),mx=f=>l.map(f).filter(Boolean).sort().pop();
 if(t==='tblObjekt'){const ids=l.map(o=>o.id),za=D.tblPrüfungsmatrix.filter(m=>ids.includes(m.tblObjekt_id)).length,mi=l.reduce((n,o)=>n+missingFor(o).length,0);return pl(l.length,'Objekt','Objekte')+' · '+za+' Prüfzuordnungen'+(mi?' · ⚠ '+mi+' fehlen laut Objekttyp':'')}
 if(t==='tblQualifikationsnachweis'){const pe=new Set(l.map(r=>r.tblPerson_id)).size,d=mx(r=>r.Datum);return pl(l.length,'Nachweis','Nachweise')+' · '+pl(pe,'Person','Personen')+(d?' · letzter Nachweis '+de(d):'')}
@@ -714,6 +792,7 @@ box.querySelector('.pri').onclick=()=>{const ids=[...att.ids];if(cat==='U'&&row.
 const need=[ck,'Datum',...(cat==='P'?['tblObjekt_id']:[]),...(cat==='V'||cat==='Q'?['tblPerson_id']:[])];
 if(need.some(k=>!row[k])||(cat==='U'&&!ids.length))return toast('Bitte alle Pflichtfelder ausfüllen (Bereich, Datum, Person/Objekt).');
 if(cat==='U'&&att.bad&&!confirm(att.bad+' Zeile(n) ohne erkannten Namen werden ignoriert. Trotzdem eintragen?'))return;
+{const cands=cat==='U'?ids.map(id=>({...row,Teilnehmer:id})):[row],dp=cands.filter(c=>dupOf(t,c).length);if(dp.length&&!confirm(dp.length+' Eintrag/Einträge existieren bereits mit gleicher Zuordnung und gleichem Datum. Trotzdem eintragen?'))return}
 const add=x=>D[t].push({...row,...x,id:nextId(t),_new:true,_d:{}});
 if(cat==='U')ids.forEach(id=>add({Teilnehmer:id}));else add({});
 setDirty();toast('Eintrag angelegt.');V['report_'+cat](box)};
@@ -722,8 +801,9 @@ draw();grid(box.querySelector('#g'),t,{sort:['Datum',-1]})};
 const nextView=cat=>box=>{const A=AREA[cat];
 box.innerHTML=`<h2>${A.xn}</h2><div class=tools><button class=btn>Drucken (A4)</button>${cat==='P'?'<button class=btn id=gb>Nach Objekttyp gruppieren</button><button class=btn id=gf hidden>Feingruppierung (Untertypen)</button>':''}</div><div id=l></div><div class="card noprint"><h3>E-Mails an ${cat==='P'?'verantwortliche':cat==='U'?'zu unterweisende':'betroffene'} Personen</h3><div id=m></div></div>`;
 box.querySelector('.btn').onclick=()=>print();
+box.querySelector('h2').after(filterBar(()=>V['next_'+cat](box)));
 setPageStyle(A.xn,true);
-const all=items().filter(i=>i.cat===cat&&(cat!=='Q'||i.st==='r')),gs={},blocks=[];all.forEach(i=>(gs[i.gid]??=[]).push(i));
+const all=itemsF().filter(i=>i.cat===cat&&(cat!=='Q'||i.st==='r')),gs={},blocks=[];all.forEach(i=>(gs[i.gid]??=[]).push(i));
 const lim=addM(today(),cfg.soonM);
 for(const g of Object.values(gs)){g.sort(byDue);const A0=g.filter(i=>!i.due||i.due<=lim),R0=g.filter(i=>i.due&&i.due>lim);
 if(A0.length){const k=[];if(A0.some(i=>i.due&&i.days<0))k.push('abgelaufen');if(A0.some(i=>i.bad))k.push('ungültiges Datum');if(A0.some(i=>!i.due&&!i.rep&&!i.bad))k.push(cat==='Q'?'fehlt':'kein Bericht');if(A0.some(i=>!i.due&&i.rep&&!i.bad))k.push('ohne Termin');if(A0.some(i=>i.due&&i.days>=0))k.push('bis '+de(lim));blocks.push({a:true,start:'',lbl:k.join(' / '),its:A0})}
@@ -754,11 +834,29 @@ const lines=per[id].map(i=>`- ${i.gt}${cat==='P'?' – '+i.subj:''}: ${i.due?de(
 const body=cfg.mailBody.replaceAll('{name}',()=>p.Vorname||disp('tblPerson',p)).replaceAll('{liste}',()=>lines);
 return p.Mail?`<a class="btn" href="mailto:${encodeURIComponent(p.Mail)}?subject=${encodeURIComponent(cfg.mailSubject)}&body=${encodeURIComponent(body)}">✉ ${esc(disp('tblPerson',p))} (${per[id].length})</a> `:`<span class="btn mut" title="Keine Mailadresse hinterlegt">${esc(disp('tblPerson',p))} (${per[id].length}) – keine Mail</span> `}).join('')||'<span class=mut>Nichts fällig.</span>'};
 
+/* ---------- ICS-Export ---------- */
+const icsEsc=x=>String(x??'').replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\r?\n/g,'\\n');
+const icsFold=l=>{const parts=[];let cur='',n=0,lim=75;for(const ch of l){const b=enc.encode(ch).length;if(n+b>lim){parts.push(cur);cur='';n=0;lim=74}cur+=ch;n+=b}parts.push(cur);return parts.join('\r\n ')};
+const icsInfo=x=>{const j=a=>a.filter(Boolean).join(' · ');
+if(x.cat==='P'){const o=byId('tblObjekt',x.via[0])||{},d=j([o.Inventarnummer&&'Inventarnr. '+o.Inventarnummer,o.Seriennummer&&'Seriennr. '+o.Seriennummer,o.Standort&&'Standort '+o.Standort]),n=String(o.Notiz||'').replace(/\s*\n\s*/g,' ').trim();return '- '+x.subj+(d?' ('+d+')':'')+(n?'\n  Notiz: '+n:'')}
+const ab=x.abt?disp('tblAbteilung',byId('tblAbteilung',x.abt)):'',d=j([ab&&'Abteilung '+ab,x.sto&&'Standort '+x.sto]);return '- '+x.subj+(d?' ('+d+')':'')};
+const icsAbt=g=>{const m=new Map();g.forEach(x=>{const a=(x.abt&&disp('tblAbteilung',byId('tblAbteilung',x.abt)))||'(ohne Abteilung)';m.set(a,(m.get(a)||0)+1)});return[...m].map(([a,n])=>'- '+a+': '+n+' Person(en)')};
+function icsBuild(I,withV){const stamp=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,''),NM={P:'Prüfung',U:'Unterweisung',V:'Vorsorge'},gs=new Map();
+I.filter(i=>i.due&&NM[i.cat]).forEach(i=>{const k=i.cat+'|'+i.gid+'|'+i.due;let l=gs.get(k);if(!l)gs.set(k,l=[]);l.push(i)});
+const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Prüfplan//DE','CALSCALE:GREGORIAN','METHOD:PUBLISH','X-WR-CALNAME:Prüfplan Fälligkeiten'];
+[...gs.values()].sort((a,b)=>a[0].due<b[0].due?-1:a[0].due>b[0].due?1:0).forEach(g=>{const i=g[0],d=new Date(i.due+'T00:00');d.setDate(d.getDate()+1);const end=iso(d),hide=i.cat==='V'&&!withV;
+const lines=hide?icsAbt(g):g.slice(0,40).map(icsInfo);if(!hide&&g.length>40)lines.push('… und '+(g.length-40)+' weitere');
+L.push('BEGIN:VEVENT','UID:'+i.cat+'-'+i.gid+'-'+i.due+'@pruefplan','DTSTAMP:'+stamp,'DTSTART;VALUE=DATE:'+i.due.replace(/-/g,''),'DTEND;VALUE=DATE:'+end.replace(/-/g,''),
+'SUMMARY:'+icsEsc(NM[i.cat]+': '+i.gt+(g.length>1?' ('+g.length+')':'')),'DESCRIPTION:'+icsEsc([NM[i.cat]+': '+i.gt,...lines].join('\n')),'CATEGORIES:'+icsEsc(AREA[i.cat].n),'TRANSP:TRANSPARENT','END:VEVENT')});
+L.push('END:VCALENDAR');return L.map(icsFold).join('\r\n')+'\r\n'}
+const icsDownload=(name,txt)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/calendar;charset=utf-8'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
 const calendarView=()=>box=>{let mon=today().slice(0,7),CAL=[];
-box.innerHTML=`<h2>Fälligkeitskalender <span id=ml class=mut></span></h2><div class=tools><button class="btn" id=calPrev>◀</button><button class="btn" id=calToday>Heute</button><button class="btn" id=calNext>▶</button><button class="btn" id=calPrint>🖨 Drucken</button><span class=mut>Alle fälligen Prüfungen, Unterweisungen und Vorsorgen des Monats · Pfeiltasten wechseln den Monat</span></div><div id=cal></div><div id=calDet class="card caldet noprint" hidden></div><div id=ohne class="card noprint"></div>`;
+box.innerHTML=`<h2>Fälligkeitskalender <span id=ml class=mut></span></h2><div class=tools><button class="btn" id=calPrev>◀</button><button class="btn" id=calToday>Heute</button><button class="btn" id=calNext>▶</button><button class="btn" id=calPrint>🖨 Drucken</button><button class=btn id=icsM title="Alle Termine des angezeigten Monats als .ics">📅 ICS (Monat)</button><button class=btn id=icsA title="Alle Termine als .ics">📅 ICS (alle)</button><label class=mut title="Standardmäßig wird bei Vorsorge nur die Anzahl der Personen exportiert"><input type=checkbox id=icsV> Namen bei Vorsorge</label><span class=mut>Alle fälligen Prüfungen, Unterweisungen und Vorsorgen des Monats · Pfeiltasten wechseln den Monat</span></div><div id=cal></div><div id=calDet class="card caldet noprint" hidden></div><div id=ohne class="card noprint"></div>`;
 const b=s=>box.querySelector(s),pt=()=>'Fälligkeitskalender '+mon+' · Stand '+de(today()),move=m=>{mon=addM(mon+'-01',m).slice(0,7);draw()};
 b('#calPrev').onclick=()=>move(-1);b('#calNext').onclick=()=>move(1);b('#calToday').onclick=()=>{mon=today().slice(0,7);draw()};
 b('#calPrint').onclick=()=>{setPageStyle(pt(),true,false);openPrint(pt(),'',b('#cal').innerHTML)};
+const icsExp=all=>{const I=itemsF().filter(i=>['P','U','V'].includes(i.cat)&&i.due&&(all||i.due.slice(0,7)===mon));if(!I.length)return toast('Keine Termine zum Exportieren.');icsDownload('Faelligkeiten_'+(all?'alle':mon)+'.ics',icsBuild(I,b('#icsV').checked));toast(I.length+' Termin(e) exportiert.')};
+b('#icsM').onclick=()=>icsExp(false);b('#icsA').onclick=()=>icsExp(true);
 const show=(g,ev)=>{const i=g[0],row=(k,v)=>`<tr><th>${esc(k)}</th><td>${esc(v||'–')}</td></tr>`,src=i.cat==='P'?byId('tblPrüfung',i.gid):i.cat==='U'?byId('tblUnterweisung',i.gid):byId('tblVorsorgeuntersuchung',i.gid);
 const common=row('Bereich',AREA[i.cat].n)+row('Bezeichnung',i.gt)+(i.cat==='P'&&src?.Norm?row('Norm',src.Norm):'')+(src?.Intervall?row('Intervall',src.Intervall+' Monate'):'')+(i.cat==='P'&&i.pers?row('Zuständig',disp('tblPerson',byId('tblPerson',i.pers))):'')+(i.cat==='V'&&src?((src.Alt?row('Alt vor',src.Alt):'')+(src.Neu?row('Neu ab',src.Neu):'')+(src.Typ?row('Typ',src.Typ):'')):'')+row('Fällig am',de(i.due))+row('Status',dtxt(i))+row('Eintrag-ID',i.gid);
 const list=g.map(x=>`<tr><td>${esc(x.subj||'–')}</td><td><span class="chip s-${x.st}">${esc(dtxt(x))}</span></td></tr>`).join('');
@@ -766,7 +864,7 @@ b('#calDet').innerHTML=`<h3>${esc(AREA[i.cat].n)}: ${esc(i.gt)} (${g.length})</h
 b('#calDet').hidden=false;b('#cal').querySelectorAll('.ev.sel').forEach(x=>x.classList.remove('sel'));if(ev)ev.classList.add('sel');b('#calDet').scrollIntoView({block:'nearest'})};
 const jump=e=>{const ev=e.target.closest('.ev[data-i]');if(ev){const g=CAL[+ev.dataset.i];if(g?.length)show(g,ev);return}const k=e.target.closest('[data-go]')?.dataset.go;if(k)go(k)};
 b('#cal').onclick=jump;b('#calDet').onclick=jump;b('#ohne').onclick=jump;
-function draw(){setPageStyle(pt(),true,false);CAL=[];b('#calDet').hidden=true;b('#calDet').innerHTML='';const I=items().filter(i=>['P','U','V'].includes(i.cat)),by={};
+function draw(){setPageStyle(pt(),true,false);CAL=[];b('#calDet').hidden=true;b('#calDet').innerHTML='';const I=itemsF().filter(i=>['P','U','V'].includes(i.cat)),by={};
 I.filter(i=>i.due).forEach(i=>(by[i.due]??=[]).push(i));
 const first=new Date(mon+'-01T00:00'),last=new Date(first.getFullYear(),first.getMonth()+1,0),start=new Date(first);start.setDate(1-((first.getDay()+6)%7));const end=new Date(last);end.setDate(last.getDate()+6-((last.getDay()+6)%7));
 b('#ml').textContent=new Intl.DateTimeFormat('de-DE',{month:'long',year:'numeric'}).format(first);
@@ -780,19 +878,22 @@ if(++cell%7===0)html+=d<end?'</tr><tr>':'</tr>'}
 b('#cal').innerHTML=html+'</tbody></table>';
 const no=I.filter(i=>!i.due).sort((a,c)=>rank[c.st]-rank[a.st]||String(a.gt).localeCompare(String(c.gt),'de'));
 b('#ohne').innerHTML=`<details class=spoiler><summary>Ohne Termin (${no.length})</summary>`+(no.length?no.map(i=>`<div class=row><span class="chip s-${i.st}">${esc(dtxt(i))}</span><a class=lk data-go="next_${i.cat}">${esc(AREA[i.cat].n+': '+i.gt+(i.cat==='P'?' – '+i.subj:''))}</a></div>`).join(''):'<span class=mut>Keine offenen Einträge ohne Termin.</span>')+`</details>`}
+box.querySelector('h2').after(filterBar(()=>draw()));
 arrowHandler=e=>{if(e.key==='ArrowLeft')move(-1);else if(e.key==='ArrowRight')move(1);else if(e.key==='ArrowUp')move(-12);else if(e.key==='ArrowDown')move(12);else return;e.preventDefault()};draw()};
 
-V.dash=box=>{const I=items(),lk=(g,l)=>`<a class=lk data-go="${g}">${l}</a>`,orph=orphanRefs();
-box.innerHTML=`<h2>Dashboard <span class=dl>${lk('kal','Fälligkeitskalender')}</span></h2><div class=tiles><div class=tile><b>${D.tblPerson.filter(isActive).length}</b>aktive Personen</div><div class=tile><b>${D.tblObjekt.length}</b>Objekte</div><div class=tile><b class=tx-r>${I.filter(i=>i.st==='r').length}</b>überfällig / fehlend gesamt</div><div class=tile><b class=tx-y>${I.filter(i=>i.st==='y').length}</b>bald fällig gesamt</div></div>`+
+V.dash=box=>{const I=itemsF(),dups=Object.keys(DUP).reduce((n,t)=>n+dupGroups(t).length,0),lk=(g,l)=>`<a class=lk data-go="${g}">${l}</a>`,orph=orphanRefs();
+box.innerHTML=`<h2>Dashboard <span class=dl>${lk('kal','Fälligkeitskalender')}</span></h2><div class=tiles><div class=tile><b>${D.tblPerson.filter(isActive).filter(personOk).length}</b>aktive Personen</div><div class=tile><b>${objsF(I).length}</b>Objekte</div><div class=tile><b class=tx-r>${I.filter(i=>i.st==='r').length}</b>überfällig / fehlend gesamt</div><div class=tile><b class=tx-y>${I.filter(i=>i.st==='y').length}</b>bald fällig gesamt</div></div>`+
 (orph.length?`<p class=warn>⚠ ${orph.length} Eintrag(e) zeigen auf gelöschte IDs – <a class=lk data-go=cfg>Einstellungen</a></p>`:'')+
+(dups?`<p class=warn>⚠ ${dups} mögliche Dubletten-Gruppe(n) – <a class=lk data-go=cfg>Einstellungen</a></p>`:'')+
 Object.entries(AREA).map(([k,A])=>{const its=I.filter(i=>i.cat===k),c={r:0,y:0,g:0};its.forEach(i=>c[i.st]++);const n=its.length||1;
-const mis=k==='P'?D.tblObjekt.reduce((n,o)=>n+missingFor(o).length,0):0;const op=its.filter(i=>i.st!=='g').sort((a,b)=>rank[b.st]-rank[a.st]||byDue(a,b)),top=op.slice(0,8);
+const mis=k==='P'?objsF(I).reduce((n,o)=>n+missingFor(o).length,0):0;const op=its.filter(i=>i.st!=='g').sort((a,b)=>rank[b.st]-rank[a.st]||byDue(a,b)),top=op.slice(0,8);
 return`<section class="card dsec"><div class=dh><h3>${A.n}</h3><span class=dl>${[lk(A.t,A.n),lk('matrix_'+k,A.mn),lk('report_'+k,A.rn),lk('next_'+k,A.xn)].join(' · ')}</span></div>
 <div class=tiles><div class=tile><b class=tx-r>${c.r}</b>${k==='Q'?'fehlen':'überfällig'}</div><div class=tile><b class=tx-y>${c.y}</b>bald fällig</div><div class=tile><b class=tx-g>${c.g}</b>in Ordnung</div><div class=tile><b>${its.length}</b>Zuordnungen</div></div>
 <div class=bar><i class=b-r style="width:${c.r/n*100}%"></i><i class=b-y style="width:${c.y/n*100}%"></i><i class=b-g style="width:${c.g/n*100}%"></i></div>
 ${mis?`<p class=warn>⚠ ${mis} Prüfzuordnung(en) laut Objekttyp fehlen – <a class=lk data-go="matrix_P">Prüfungsmatrix</a></p>`:''}<h4>${k==='Q'?'Fehlend':'Als Nächstes fällig'}</h4><div class=dtop>`+
 (top.map(i=>`<div class=row><span class="chip s-${i.st}">${esc(dtxt(i))}</span>${esc(i.gt)} – ${esc(i.subj)}</div>`).join('')||'<p class=mut>Alles im grünen Bereich.</p>')+
 `</div>${op.length>top.length?`<p class=mut>… und ${op.length-top.length} weitere – siehe „${A.xn}“.</p>`:''}</section>`}).join('');
+box.querySelector('h2').after(filterBar(()=>V.dash(box)));
 box.onclick=e=>{const k=e.target.closest('[data-go]')?.dataset.go;if(k)go(k)}};
 
 /* ---------- Einstellungen ---------- */
@@ -818,7 +919,7 @@ V.kal=calendarView();
 function statusCard(box){const l=actList();box.insertAdjacentHTML('beforeend','<div class=card id=stc><h3>Status-Werte, die als „aktiv“ gelten</h3><p class=mut>Mehrfachauswahl. Betrifft Unterweisungen, Vorsorge, Qualifikationen und das Dashboard. Ohne Auswahl gilt jeder Status, der mit „aktiv“ beginnt. Personen ohne Status gelten immer als aktiv. Gespeichert wird die Status-ID im Blatt „Einstellungen“ (Umbenennen eines Status ist unkritisch).</p>'+
 (D.tblStatus.map(x=>`<label style="display:block;padding:2px 0"><input type=checkbox value="${x.id}" ${l.includes(String(x.id))?'checked':''}> ${esc(x.Bezeichnung)}</label>`).join('')||'<span class=mut>Noch keine Status angelegt (Stammdaten → Status).</span>')+'</div>');
 box.querySelector('#stc').onchange=()=>{cfg.activeStatus=[...box.querySelectorAll('#stc input:checked')].map(i=>i.value).join(';');setDirty()}}
-const cfg0=V.cfg;V.cfg=box=>{cfg0(box);statusCard(box);orphanCard(box);box.querySelectorAll('[data-k=mailSubject],[data-k=mailBody]').forEach(e=>{e.onchange=()=>{cfg[e.dataset.k]=e.value;cfgBase[e.dataset.k]=e.value;saveMail();refreshDirty();toast('E-Mail-Vorlage im Browser gespeichert.')}});box.insertAdjacentHTML('beforeend','<div class=card><h3>Excel-Ansichten (Z7)</h3><p class=mut>Legt die Blätter „Nächste Prüfungen“, „Nächste Unterweisungen“, „Nächste Vorsorge“ und „Fehlende Qualifikationen“ mit Spill-Formeln an bzw. ersetzt sie beim nächsten Speichern. Benötigt Excel 365. Ohne diese Aktion werden Blätter ohne tbl-Präfix nie angefasst.</p><button class=btn>Beim nächsten Speichern anlegen / ersetzen</button></div>');
+const cfg0=V.cfg;V.cfg=box=>{cfg0(box);statusCard(box);orphanCard(box);dupCard(box);box.querySelectorAll('[data-k=mailSubject],[data-k=mailBody]').forEach(e=>{e.onchange=()=>{cfg[e.dataset.k]=e.value;cfgBase[e.dataset.k]=e.value;saveMail();refreshDirty();toast('E-Mail-Vorlage im Browser gespeichert.')}});box.insertAdjacentHTML('beforeend','<div class=card><h3>Excel-Ansichten (Z7)</h3><p class=mut>Legt die Blätter „Nächste Prüfungen“, „Nächste Unterweisungen“, „Nächste Vorsorge“ und „Fehlende Qualifikationen“ mit Spill-Formeln an bzw. ersetzt sie beim nächsten Speichern. Benötigt Excel 365. Ohne diese Aktion werden Blätter ohne tbl-Präfix nie angefasst.</p><button class=btn>Beim nächsten Speichern anlegen / ersetzen</button></div>');
 box.lastChild.querySelector('button').onclick=()=>{WB.views=true;setDirty();toast('Wird beim nächsten Speichern geschrieben.')}};
 function go(k){cur=k;closePrint();arrowHandler=null;$('#nav').innerHTML='<h1>Prüfplan</h1>'+NAVG.map(([g,its])=>(g?`<small class="${NAVGT[g]?'nav-'+NAVGT[g]:''}">${g}</small>`:'')+its.map(([a,b])=>`<a data-k="${a}" tabindex="0" role="button" class="${a===k?'on':''}${NAVT[a]?' nav-'+NAVT[a]:''}">${b}</a>`).join('')).join('');
 $('#dlp').innerHTML=D.tblPerson.map(p=>`<option value="${esc(disp('tblPerson',p))}">`).join('');
